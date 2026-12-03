@@ -205,7 +205,7 @@ export default function CartView() {
                                             transition={{ duration: 0.3, ease: EASE_EXPO }}
                                             className="bg-obsidian-900 border border-[var(--border-subtle)] hover:border-[var(--border-gold)] rounded-[var(--radius-md)] p-5 sm:p-6 flex gap-5 transition-colors"
                                         >
-                                            <div className="w-24 h-24 rounded-2xl overflow-hidden shrink-0 relative editorial-photo">
+                                            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 relative editorial-photo">
                                                 <Image
                                                     src={item.image}
                                                     alt={item.name}

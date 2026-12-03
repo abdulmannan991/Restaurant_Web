@@ -41,7 +41,7 @@ export default function MenuList() {
                 <div
                     role="tablist"
                     aria-label="Menu categories"
-                    className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide bg-obsidian-900/70 border border-[var(--border-subtle)] rounded-full p-1.5"
+                    className="flex gap-1.5 max-w-full overflow-x-auto scrollbar-hide bg-obsidian-900/70 border border-[var(--border-subtle)] rounded-full p-1.5"
                 >
                     {CATEGORIES.map(cat => {
                         const isActive = activeCategory === cat;

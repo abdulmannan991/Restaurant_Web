@@ -141,7 +141,7 @@ export default function Footer() {
                 <div className="py-6 border-t border-[var(--border-subtle)] overflow-hidden">
                     <div
                         aria-hidden="true"
-                        className="font-display font-semibold tracking-tight leading-[0.88] text-[clamp(2.5rem,11vw,9.5rem)] text-ivory/90 select-none text-center"
+                        className="font-display font-semibold tracking-tight leading-[0.88] text-[clamp(2.15rem,10.5vw,9.5rem)] text-ivory/90 select-none text-center"
                     >
                         SAVORY <span className="italic text-stroke-gold">&amp;</span> SAGE
                     </div>

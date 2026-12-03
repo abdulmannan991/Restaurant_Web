@@ -81,18 +81,18 @@ export default function Hero() {
                                 {/* Ghost Outline Layer behind for spatial depth (desktop) */}
                                 <div
                                     aria-hidden="true"
-                                    className="hidden lg:block absolute -top-3 left-3 font-display font-extrabold leading-[0.86] tracking-[-0.03em] text-[clamp(3.25rem,8.3vw,8.75rem)] text-stroke-ivory select-none pointer-events-none whitespace-nowrap"
+                                    className="hidden lg:block absolute -top-2.5 left-2.5 font-display font-extrabold leading-[0.88] tracking-[-0.03em] lg:text-[clamp(3.5rem,6.4vw,7.4rem)] xl:text-[clamp(4.4rem,7.2vw,8.75rem)] lg:whitespace-nowrap text-stroke-ivory select-none pointer-events-none"
                                 >
                                     FINE DINING
                                     <br />
-                                    REDEFINED.
+                                    <span className="italic">REDEFINED.</span>
                                 </div>
 
                                 <motion.h1
                                     initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ duration: 0.72, delay: 0.08, ease: EASE_EXPO }}
-                                    className="relative font-display font-extrabold leading-[0.88] tracking-[-0.03em] text-[clamp(2.85rem,8.3vw,8.75rem)] text-ivory"
+                                    className="relative font-display font-extrabold leading-[0.88] tracking-[-0.03em] text-[clamp(2.5rem,8vw,4.5rem)] lg:text-[clamp(3.5rem,6.4vw,7.4rem)] xl:text-[clamp(4.4rem,7.2vw,8.75rem)] lg:whitespace-nowrap text-ivory"
                                 >
                                     <span className="block">FINE DINING</span>
                                     <span className="block italic text-gold-400">REDEFINED.</span>

@@ -166,7 +166,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                                             role="radio"
                                             aria-checked={active}
                                             onClick={() => setServiceType(value)}
-                                            className={`relative min-h-[44px] px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                                            className={`relative min-h-[44px] px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                                                 active ? 'text-obsidian-950' : 'text-stone hover:text-ivory'
                                             }`}
                                         >
