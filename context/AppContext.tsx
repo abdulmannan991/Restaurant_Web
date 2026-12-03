@@ -23,7 +23,7 @@ interface AppContextType {
   profile: Profile | null;
   authError: string;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<boolean>;
   signup: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
   setAuthError: (error: string) => void;
