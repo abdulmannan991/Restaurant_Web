@@ -6,8 +6,6 @@ import { useApp } from '@/context/AppContext';
 import { useToast } from '@/context/ToastContext';
 import type { Order } from '@/lib/types';
 
-import { CATEGORIES } from '@/lib/constants';
-
 export default function OrderManagement() {
     const { orders, updateOrderStatus } = useApp();
     const { showToast } = useToast();

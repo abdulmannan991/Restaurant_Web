@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ShoppingBag, LogOut, LayoutDashboard, Utensils } from 'lucide-react';
@@ -8,6 +9,17 @@ import { useApp } from '@/context/AppContext';
 export default function Navbar() {
     const pathname = usePathname();
     const { user, profile, cart, logout } = useApp();
+    const [showLogoutMenu, setShowLogoutMenu] = useState(false);
+    const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+    const handleLogout = () => {
+        setIsLoggingOut(true);
+        setTimeout(() => {
+            logout();
+            setIsLoggingOut(false);
+            setShowLogoutMenu(false);
+        }, 1500);
+    };
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-50 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800">
@@ -56,14 +68,43 @@ export default function Navbar() {
                     </Link>
 
                     {user ? (
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-4 relative">
                             <span className="hidden sm:block text-sm text-neutral-300 font-medium">Hi, {profile?.name}</span>
-                            <button
-                                onClick={logout}
-                                className="p-2 text-neutral-400 hover:text-red-400 transition"
-                            >
-                                <LogOut size={22} />
-                            </button>
+                            <div className="relative">
+                                <button
+                                    onClick={() => setShowLogoutMenu(!showLogoutMenu)}
+                                    className="p-2 text-neutral-400 hover:text-white transition"
+                                >
+                                    <LogOut size={22} />
+                                </button>
+
+                                {showLogoutMenu && (
+                                    <div className="absolute right-0 mt-2 w-48 bg-neutral-900 border border-neutral-800 rounded-xl shadow-2xl overflow-hidden animate-fade-in">
+                                        {isLoggingOut ? (
+                                            <div className="p-4 flex flex-col items-center justify-center gap-2">
+                                                <svg className="animate-spin h-5 w-5 text-amber-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                </svg>
+                                                <span className="text-xs text-neutral-400 font-medium">Logging out...</span>
+                                            </div>
+                                        ) : (
+                                            <>
+                                                <button
+                                                    onClick={handleLogout}
+                                                    className="w-full px-4 py-3 text-left text-sm text-red-400 hover:bg-neutral-800 transition flex items-center gap-2"
+                                                >
+                                                    <LogOut size={16} />
+                                                    <span>Logout</span>
+                                                </button>
+                                                <div className="px-4 py-2 bg-neutral-800/50 border-t border-neutral-800">
+                                                    <p className="text-xs text-neutral-500 text-center">👋 Bye! See you soon</p>
+                                                </div>
+                                            </>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     ) : (
                         <Link

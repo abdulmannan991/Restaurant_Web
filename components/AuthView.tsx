@@ -13,8 +13,9 @@ export default function AuthView({ type }: AuthViewProps) {
     const router = useRouter();
     const { login, signup, authError, setAuthError } = useApp();
     const [successMessage, setSuccessMessage] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setAuthError("");
         setSuccessMessage("");
@@ -24,29 +25,38 @@ export default function AuthView({ type }: AuthViewProps) {
         const name = type === 'signup' ? formData.get('name') as string : '';
 
         if (type === 'signup') {
-            signup(name, email, password);
-            // Check if signup was successful (no error)
-            setTimeout(() => {
-                const error = document.querySelector('[role="alert"]');
-                if (!error) {
-                    setSuccessMessage("Account created! Redirecting to login...");
-                    setTimeout(() => router.push('/auth/login'), 1500);
+            setIsLoading(true);
+            try {
+                await signup(name, email, password);
+                // Check if signup was successful (no error)
+                if (!authError) {
+                    setSuccessMessage("🎉 Account created successfully! Redirecting to login...");
+                    setTimeout(() => {
+                        setIsLoading(false);
+                        router.push('/auth/login');
+                    }, 2000);
+                } else {
+                    setIsLoading(false);
                 }
-            }, 100);
+            } catch {
+                setIsLoading(false);
+                // Error is already set in authError by signup function
+            }
         } else {
-            login(email, password);
-            // Check if login was successful (no error) and redirect accordingly
-            setTimeout(() => {
-                const error = document.querySelector('[role="alert"]');
-                if (!error) {
-                    // Redirect admin to dashboard, regular users to home
-                    if (email === 'admin@gmail.com') {
-                        router.push('/dashboard');
-                    } else {
-                        router.push('/');
-                    }
+            setIsLoading(true);
+            const success = await login(email, password);
+            // Only redirect if login was successful
+            if (success && !authError) {
+                // Redirect admin to dashboard, regular users to home
+                if (email === 'admin@gmail.com') {
+                    router.push('/dashboard');
+                } else {
+                    router.push('/');
                 }
-            }, 100);
+            } else {
+                setIsLoading(false);
+            }
+            // If login failed, stay on the page and show the error
         }
     };
 
@@ -59,7 +69,7 @@ export default function AuthView({ type }: AuthViewProps) {
                 <p className="text-neutral-500 mb-10">{type === 'login' ? 'Sign in to access your profile' : 'Join our gourmet community'}</p>
 
                 {authError && (
-                    <div role="alert" className="bg-red-500/10 border border-red-500/20 text-red-500 text-sm p-4 rounded-xl mb-6">
+                    <div role="alert" className="bg-red-500/10 border border-red-500/20 text-red-500 text-sm p-4 rounded-xl mb-6 animate-fade-in">
                         {authError}
                     </div>
                 )}
@@ -78,7 +88,8 @@ export default function AuthView({ type }: AuthViewProps) {
                                 name="name"
                                 type="text"
                                 required
-                                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
+                                disabled={isLoading}
+                                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition disabled:opacity-50"
                                 placeholder="John Doe"
                             />
                         </div>
@@ -89,7 +100,8 @@ export default function AuthView({ type }: AuthViewProps) {
                             name="email"
                             type="email"
                             required
-                            className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
+                            disabled={isLoading}
+                            className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition disabled:opacity-50"
                             placeholder="name@example.com"
                         />
                     </div>
@@ -99,16 +111,28 @@ export default function AuthView({ type }: AuthViewProps) {
                             name="password"
                             type="password"
                             required
-                            className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
+                            disabled={isLoading}
+                            className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition disabled:opacity-50"
                             placeholder="••••••••"
                         />
                     </div>
 
                     <button
                         type="submit"
-                        className="w-full py-4 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl transition shadow-lg shadow-amber-500/20 mt-4"
+                        disabled={isLoading}
+                        className="w-full py-4 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl transition shadow-lg shadow-amber-500/20 mt-4 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
-                        {type === 'login' ? 'SIGN IN' : 'SIGN UP'}
+                        {isLoading ? (
+                            <>
+                                <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                {type === 'login' ? 'Logging in...' : 'Creating Account...'}
+                            </>
+                        ) : (
+                            type === 'login' ? 'SIGN IN' : 'SIGN UP'
+                        )}
                     </button>
                 </form>
 

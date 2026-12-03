@@ -3,8 +3,8 @@
 export interface User {
   id: string;
   email: string;
-  password: string;
-  name?: string; // Optional name field
+  name: string;
+  role: 'user' | 'admin';
 }
 
 export interface Profile {
@@ -36,7 +36,7 @@ export interface Order {
   userName: string;
   items: CartItem[];
   total: number;
-  status: 'pending' | 'completed';
+  status: 'pending' | 'completed' | 'preparing' | 'delivered' | 'cancelled';
   serviceType: string;
   tableNumber?: string; // For dine-in orders
   deliveryInfo?: {
