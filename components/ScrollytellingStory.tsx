@@ -1,20 +1,25 @@
 "use client"
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
+import {
+    AnimatePresence,
+    motion,
+    useScroll,
+    useSpring,
+    useTransform,
+    useMotionValueEvent,
+    useReducedMotion,
+} from 'motion/react';
 import {
     SculptedSageLeafIcon,
     SculptedFlameIcon,
     SculptedSparkleIcon,
     SculptedPlateIcon,
 } from '@/components/ui/SculptedIcons';
-
-gsap.registerPlugin(ScrollTrigger);
+import { EASE_EXPO, SPRING_TACTILE } from '@/components/ui/MotionPrimitives';
 
 const CHAPTERS = [
     {
@@ -23,9 +28,10 @@ const CHAPTERS = [
         title: 'Foraged at Dawn',
         subtitle: 'Wild mountain sage, heirloom produce, and cold-pressed single-estate oils.',
         body: 'Every morning begins before service with local growers and coastal fishmongers. Only ingredients at peak ripeness cross our pass.',
-        img: 'https://images.unsplash.com/photo-1495195134817-aeb325a55b65?auto=format&fit=crop&q=80&w=1200',
+        img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&q=80&w=1200',
         Icon: SculptedSageLeafIcon,
-        accent: 'Sage & Heirloom Harvest',
+        accent: 'Wild Salmon & Botanicals',
+        note: 'Cold-Pressed • Coastal Harvest',
     },
     {
         num: '02',
@@ -36,16 +42,18 @@ const CHAPTERS = [
         img: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&q=80&w=1200',
         Icon: SculptedFlameIcon,
         accent: 'Michelin Brigade Craft',
+        note: '24-Hour Reductions • Hearth Fire',
     },
     {
         num: '03',
         tag: 'Ambiance',
-        title: 'Warm Garden & Candlelight',
+        title: 'Sunlit Garden & Brass',
         subtitle: 'Architecture tuned for unhurried conversation.',
-        body: 'Warm acoustic timber, brushed champagne brass, and low amber light frame every course without distraction—staging the plate as the centerpiece.',
+        body: 'Warm timber, champagne brass, and botanical shadows frame every course without distraction—staging the plate as the centerpiece.',
         img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200',
         Icon: SculptedSparkleIcon,
         accent: 'Intimate Dining Room',
+        note: 'Warm Acoustics • Candlelight',
     },
     {
         num: '04',
@@ -56,11 +64,14 @@ const CHAPTERS = [
         img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=1200',
         Icon: SculptedPlateIcon,
         accent: 'Course After Course',
+        note: 'Tableside • Curated Pairings',
     },
 ];
 
 /**
- * Dark Feature Section #1: Deep Sage (#1E2B22) Pinned Scrollytelling
+ * Light-harmonized Botanical Sage & Cream Scrollytelling ("Garden Conservatory").
+ * Uses sticky viewport + spring-damped useScroll for silky-smooth frame-synced animation
+ * compatible with Lenis and zero pin-jump artifacts.
  */
 export default function ScrollytellingStory({
     onProgressChange,
@@ -68,175 +79,252 @@ export default function ScrollytellingStory({
     onProgressChange?: (p: number) => void;
 }) {
     const shouldReduceMotion = useReducedMotion();
-    const containerRef = useRef<HTMLDivElement>(null);
+    const trackRef = useRef<HTMLDivElement>(null);
     const [activeIndex, setActiveIndex] = useState(0);
-    const [progress, setProgress] = useState(0);
 
-    useEffect(() => {
-        if (shouldReduceMotion || typeof window === 'undefined') return;
-        const container = containerRef.current;
-        if (!container) return;
+    const { scrollYProgress } = useScroll({
+        target: trackRef,
+        offset: ['start start', 'end end'],
+    });
 
-        const mm = gsap.matchMedia();
-        mm.add('(min-width: 1024px)', () => {
-            const trigger = ScrollTrigger.create({
-                trigger: container,
-                start: 'top top',
-                end: '+=240%',
-                pin: true,
-                scrub: 0.4,
-                onUpdate: (self) => {
-                    setProgress(self.progress);
-                    onProgressChange?.(self.progress);
-                    const idx = Math.min(
-                        CHAPTERS.length - 1,
-                        Math.floor(self.progress * CHAPTERS.length)
-                    );
-                    setActiveIndex(idx);
-                },
-            });
+    const smoothProgress = useSpring(scrollYProgress, {
+        stiffness: 95,
+        damping: 26,
+        restDelta: 0.001,
+    });
 
-            return () => {
-                trigger.kill();
-            };
+    const progressWidth = useTransform(smoothProgress, [0, 1], ['4%', '100%']);
+    const orbRotate = useTransform(smoothProgress, [0, 1], [0, 220]);
+    const floatShift = useTransform(smoothProgress, [0, 1], [28, -28]);
+    const imageParallax = useTransform(smoothProgress, [0, 1], ['0%', '-6%']);
+
+    useMotionValueEvent(smoothProgress, 'change', (latest) => {
+        onProgressChange?.(latest);
+        const idx = Math.min(
+            CHAPTERS.length - 1,
+            Math.max(0, Math.floor(latest * CHAPTERS.length * 0.999))
+        );
+        if (idx !== activeIndex) {
+            setActiveIndex(idx);
+        }
+    });
+
+    const jumpToChapter = (idx: number) => {
+        setActiveIndex(idx);
+        const el = trackRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const sectionTop = window.scrollY + rect.top;
+        const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+        const targetRatio = (idx + 0.12) / CHAPTERS.length;
+        window.scrollTo({
+            top: sectionTop + scrollable * targetRatio,
+            behavior: shouldReduceMotion ? 'auto' : 'smooth',
         });
-
-        return () => mm.revert();
-    }, [shouldReduceMotion, onProgressChange]);
+    };
 
     const current = CHAPTERS[activeIndex];
 
     return (
         <section
             aria-label="Our Culinary Story"
-            className="relative bg-[#1E2B22] text-[#FBF7EF] border-y border-[rgba(251,247,239,0.10)]"
+            className="relative bg-gradient-to-b from-[#E4ECE3]/75 via-[#EFF3EB] to-[#F4EEDF] text-[#1E1A16] border-y border-[rgba(30,26,22,0.10)]"
         >
-            {/* Desktop Pinned Scrollytelling (lg+) */}
-            <div ref={containerRef} className="hidden lg:flex min-h-screen items-center py-16 px-6">
-                <div className="max-w-7xl mx-auto w-full grid grid-cols-12 gap-12 items-center">
-                    <div className="col-span-6 space-y-8">
-                        <div className="flex items-center justify-between">
-                            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#E8C27A] font-semibold">
-                                04 • The Savory &amp; Sage Ritual
-                            </span>
-                            <a
-                                href="#after-story"
-                                className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#C5D1C7] hover:text-[#E8C27A] transition-colors"
-                            >
-                                <span>Skip story</span>
-                                <ArrowDown size={13} />
-                            </a>
-                        </div>
+            {/* Desktop Sticky Scrollytelling (lg+) */}
+            <div ref={trackRef} className="hidden lg:block relative h-[320vh]">
+                <div className="sticky top-0 h-screen flex items-center overflow-hidden px-6">
+                    {/* Ambient Botanical & Warm Blush Orbs driven smoothly by scroll */}
+                    <motion.div
+                        aria-hidden="true"
+                        style={shouldReduceMotion ? undefined : { y: floatShift }}
+                        className="absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-[#FFFFFF]/80 blur-[110px] pointer-events-none"
+                    />
+                    <motion.div
+                        aria-hidden="true"
+                        style={shouldReduceMotion ? undefined : { y: floatShift }}
+                        className="absolute -bottom-24 right-0 w-[520px] h-[520px] rounded-full bg-[#F3D9CF]/65 blur-[120px] pointer-events-none"
+                    />
 
-                        {/* Progress Track */}
-                        <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
-                            <div
-                                className="h-full bg-[#E8C27A] transition-all duration-150"
-                                style={{ width: `${Math.max(8, ((activeIndex + 1) / CHAPTERS.length) * 100)}%` }}
-                            />
-                        </div>
-
-                        <div className="grid grid-cols-4 gap-2">
-                            {CHAPTERS.map((chap, idx) => {
-                                const isActive = idx === activeIndex;
-                                return (
-                                    <button
-                                        key={chap.num}
-                                        type="button"
-                                        onClick={() => setActiveIndex(idx)}
-                                        className={`text-left p-3 rounded-xl border transition-all duration-300 cursor-pointer ${
-                                            isActive
-                                                ? 'bg-[#28392D] border-[#E8C27A]/60 text-[#FBF7EF] shadow-lg'
-                                                : 'bg-transparent border-white/10 text-[#B4C3B7] hover:text-[#FBF7EF]'
-                                        }`}
-                                    >
-                                        <span className="font-mono text-[10px] text-[#E8C27A] block mb-0.5">
-                                            {chap.num}
-                                        </span>
-                                        <span className="text-xs font-semibold tracking-wide block truncate">
-                                            {chap.tag}
-                                        </span>
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        <div className="pt-2 space-y-5 min-h-[260px]">
-                            <div className="flex items-center gap-4">
-                                <span className="font-mono text-5xl font-bold text-stroke-gold leading-none">
-                                    {current.num}
+                    <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-12 gap-12 items-center">
+                        {/* Left Narrative Column */}
+                        <div className="col-span-6 space-y-7">
+                            <div className="flex items-center justify-between">
+                                <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#3F5A46] font-semibold">
+                                    04 • The Savory &amp; Sage Ritual
                                 </span>
-                                <div className="h-px flex-1 bg-gradient-to-r from-[#E8C27A]/45 to-transparent" />
-                                <div
-                                    style={{ transform: `rotate(${Math.round(progress * 180)}deg)` }}
-                                    className="transition-transform duration-150"
+                                <a
+                                    href="#after-story"
+                                    className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#6B6358] hover:text-[#B4521F] transition-colors font-semibold"
                                 >
-                                    <current.Icon size={34} />
-                                </div>
+                                    <span>Skip story</span>
+                                    <ArrowDown size={13} />
+                                </a>
                             </div>
 
-                            <h2 className="font-display text-5xl xl:text-6xl font-semibold text-[#FBF7EF] leading-[1.02] tracking-tight">
-                                {current.title}
-                            </h2>
-                            <p className="font-display italic text-xl text-[#E8C27A]">
-                                {current.subtitle}
-                            </p>
-                            <p className="text-[#D2DDD4] text-base leading-relaxed max-w-xl">
-                                {current.body}
-                            </p>
+                            {/* Silky Continuous Scroll Progress Track */}
+                            <div className="w-full h-1.5 bg-[rgba(30,26,22,0.08)] rounded-full overflow-hidden">
+                                <motion.div
+                                    style={
+                                        shouldReduceMotion
+                                            ? { width: `${((activeIndex + 1) / CHAPTERS.length) * 100}%` }
+                                            : { width: progressWidth }
+                                    }
+                                    className="h-full rounded-full bg-gradient-to-r from-[#3F5A46] via-[#D9A441] to-[#B4521F]"
+                                />
+                            </div>
 
-                            <div className="pt-2">
-                                <Link
-                                    href="/menu"
-                                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#E8C27A] hover:text-[#F8E7BF] transition-colors"
-                                >
-                                    <span>Experience the Menu</span>
-                                    <ArrowUpRight size={15} />
-                                </Link>
+                            {/* Clickable Chapter Pills with Sliding Active Background */}
+                            <div className="grid grid-cols-4 gap-2">
+                                {CHAPTERS.map((chap, idx) => {
+                                    const isActive = idx === activeIndex;
+                                    return (
+                                        <button
+                                            key={chap.num}
+                                            type="button"
+                                            onClick={() => jumpToChapter(idx)}
+                                            className={`relative text-left p-3 rounded-xl border transition-colors duration-200 cursor-pointer ${
+                                                isActive
+                                                    ? 'border-[#B4521F]/40 text-white'
+                                                    : 'bg-[#FFFFFF]/70 border-[rgba(30,26,22,0.10)] text-[#6B6358] hover:text-[#1E1A16] hover:bg-[#FFFFFF]'
+                                            }`}
+                                        >
+                                            {isActive && (
+                                                <motion.span
+                                                    layoutId="story-chapter-pill"
+                                                    transition={SPRING_TACTILE}
+                                                    className="absolute inset-0 rounded-xl bg-[#3F5A46] shadow-md -z-10"
+                                                />
+                                            )}
+                                            <span
+                                                className={`font-mono text-[10px] block mb-0.5 ${
+                                                    isActive ? 'text-[#F8E7BF]' : 'text-[#B4521F]'
+                                                }`}
+                                            >
+                                                {chap.num}
+                                            </span>
+                                            <span className="text-xs font-semibold tracking-wide block truncate">
+                                                {chap.tag}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            {/* Kinetic Chapter Narrative Swap */}
+                            <div className="pt-1 min-h-[275px]">
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={current.num}
+                                        initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={shouldReduceMotion ? undefined : { opacity: 0, y: -14 }}
+                                        transition={{ duration: 0.36, ease: EASE_EXPO }}
+                                        className="space-y-4"
+                                    >
+                                        <div className="flex items-center gap-4">
+                                            <span className="font-mono text-5xl font-bold text-stroke-ink leading-none">
+                                                {current.num}
+                                            </span>
+                                            <div className="h-px flex-1 bg-gradient-to-r from-[#D9A441]/60 to-transparent" />
+                                            <motion.div
+                                                style={shouldReduceMotion ? undefined : { rotate: orbRotate }}
+                                                className="w-12 h-12 rounded-2xl bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] shadow-sm flex items-center justify-center"
+                                            >
+                                                <current.Icon size={28} />
+                                            </motion.div>
+                                        </div>
+
+                                        <h2 className="font-display text-5xl xl:text-6xl font-semibold text-[#1E1A16] leading-[1.02] tracking-tight">
+                                            {current.title}
+                                        </h2>
+                                        <p className="font-display italic text-xl text-[#B4521F]">
+                                            {current.subtitle}
+                                        </p>
+                                        <p className="text-[#6B6358] text-base leading-relaxed max-w-xl">
+                                            {current.body}
+                                        </p>
+
+                                        <div className="pt-2">
+                                            <Link
+                                                href="/menu"
+                                                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#B4521F] hover:text-[#964116] transition-colors"
+                                            >
+                                                <span>Experience the Menu</span>
+                                                <ArrowUpRight size={15} />
+                                            </Link>
+                                        </div>
+                                    </motion.div>
+                                </AnimatePresence>
                             </div>
                         </div>
-                    </div>
 
-                    <div className="col-span-6 relative">
-                        <div className="relative h-[520px] rounded-[var(--radius-lg)] overflow-hidden border border-[#E8C27A]/30 shadow-2xl">
-                            {CHAPTERS.map((chap, idx) => (
-                                <div
-                                    key={chap.num}
-                                    className={`absolute inset-0 transition-all duration-700 ease-[var(--ease-out-expo)] ${
-                                        idx === activeIndex
-                                            ? 'opacity-100 scale-100'
-                                            : 'opacity-0 scale-105 pointer-events-none'
-                                    }`}
-                                >
-                                    <Image
-                                        src={chap.img}
-                                        alt={chap.title}
-                                        fill
-                                        sizes="50vw"
-                                        className="object-cover"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#1E2B22] via-[#1E2B22]/25 to-transparent" />
-                                </div>
-                            ))}
+                        {/* Right Lookbook Visual Stage with Smooth Curtain Clip Reveal & Parallax */}
+                        <div className="col-span-6 relative">
+                            <div className="relative h-[520px] rounded-[var(--radius-lg)] overflow-hidden border border-[rgba(30,26,22,0.12)] bg-[#FFFFFF] shadow-[var(--shadow-card)]">
+                                <AnimatePresence mode="sync">
+                                    <motion.div
+                                        key={current.num}
+                                        initial={
+                                            shouldReduceMotion
+                                                ? false
+                                                : {
+                                                      clipPath: 'inset(100% 0% 0% 0%)',
+                                                      scale: 1.07,
+                                                  }
+                                        }
+                                        animate={{
+                                            clipPath: 'inset(0% 0% 0% 0%)',
+                                            scale: 1,
+                                        }}
+                                        exit={
+                                            shouldReduceMotion
+                                                ? undefined
+                                                : { opacity: 0 }
+                                        }
+                                        transition={{ duration: 0.65, ease: EASE_EXPO }}
+                                        className="absolute inset-0"
+                                    >
+                                        <motion.div
+                                            style={shouldReduceMotion ? undefined : { y: imageParallax }}
+                                            className="relative w-full h-[108%]"
+                                        >
+                                            <Image
+                                                src={current.img}
+                                                alt={current.title}
+                                                fill
+                                                sizes="50vw"
+                                                className="object-cover"
+                                            />
+                                        </motion.div>
+                                    </motion.div>
+                                </AnimatePresence>
 
-                            <div className="absolute bottom-6 left-6 right-6 z-10 flex items-end justify-between">
-                                <div>
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E8C27A] block mb-1">
-                                        Chapter {current.num} / 04
-                                    </span>
-                                    <p className="font-display text-2xl text-[#FBF7EF] font-semibold">
-                                        {current.accent}
-                                    </p>
-                                </div>
-                                <div className="flex gap-1.5">
-                                    {CHAPTERS.map((c, idx) => (
-                                        <span
-                                            key={c.num}
-                                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                                                idx === activeIndex ? 'w-8 bg-[#E8C27A]' : 'w-2 bg-white/30'
-                                            }`}
-                                        />
-                                    ))}
+                                {/* Floating Warm Ivory Caption Card */}
+                                <div className="absolute inset-x-5 bottom-5 z-10 rounded-2xl bg-[#FFFFFF]/92 backdrop-blur-md border border-[rgba(30,26,22,0.10)] p-5 shadow-lg flex items-center justify-between gap-4">
+                                    <div>
+                                        <div className="flex items-center gap-2.5 mb-1">
+                                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#B4521F] font-bold">
+                                                Chapter {current.num} / 04
+                                            </span>
+                                            <span className="text-[#6B6358] text-[10px] font-mono">• {current.note}</span>
+                                        </div>
+                                        <p className="font-display text-2xl text-[#1E1A16] font-semibold">
+                                            {current.accent}
+                                        </p>
+                                    </div>
+                                    <div className="flex gap-1.5 shrink-0">
+                                        {CHAPTERS.map((c, idx) => (
+                                            <button
+                                                key={c.num}
+                                                type="button"
+                                                aria-label={`Jump to chapter ${c.num}`}
+                                                onClick={() => jumpToChapter(idx)}
+                                                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                                                    idx === activeIndex ? 'w-8 bg-[#B4521F]' : 'w-2 bg-[rgba(30,26,22,0.2)] hover:bg-[#3F5A46]'
+                                                }`}
+                                            />
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -244,24 +332,28 @@ export default function ScrollytellingStory({
                 </div>
             </div>
 
-            {/* Mobile & Tablet Stack (< lg) */}
+            {/* Mobile & Tablet Clean Staggered Cards (< lg) */}
             <div className="lg:hidden py-16 px-4 sm:px-6 max-w-4xl mx-auto">
                 <div className="mb-10">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E8C27A] font-semibold block mb-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#3F5A46] font-semibold block mb-2">
                         04 • The Savory &amp; Sage Ritual
                     </span>
-                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FBF7EF] tracking-tight">
-                        From Dawn Harvest to <span className="italic text-[#E8C27A]">Your Table.</span>
+                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#1E1A16] tracking-tight">
+                        From Dawn Harvest to <span className="italic text-[#B4521F]">Your Table.</span>
                     </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {CHAPTERS.map((chap) => (
-                        <article
+                    {CHAPTERS.map((chap, idx) => (
+                        <motion.article
                             key={chap.num}
-                            className="bg-[#26362B] border border-white/10 rounded-[var(--radius-md)] overflow-hidden"
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: '-40px' }}
+                            transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE_EXPO }}
+                            className="bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] rounded-[var(--radius-md)] overflow-hidden shadow-[var(--shadow-card)]"
                         >
-                            <div className="relative h-48">
+                            <div className="relative h-48 editorial-photo">
                                 <Image
                                     src={chap.img}
                                     alt={chap.title}
@@ -269,20 +361,20 @@ export default function ScrollytellingStory({
                                     sizes="(max-width: 640px) 100vw, 50vw"
                                     className="object-cover"
                                 />
-                                <span className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-[#1E2B22]/90 border border-[#E8C27A]/40 font-mono text-[11px] text-[#E8C27A]">
+                                <span className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-[#FFFFFF]/90 border border-[rgba(30,26,22,0.10)] font-mono text-[11px] text-[#3F5A46] font-semibold">
                                     {chap.num} • {chap.tag}
                                 </span>
                             </div>
                             <div className="p-5 space-y-2">
                                 <div className="flex items-center justify-between">
-                                    <h3 className="font-display text-xl font-semibold text-[#FBF7EF]">
+                                    <h3 className="font-display text-xl font-semibold text-[#1E1A16]">
                                         {chap.title}
                                     </h3>
                                     <chap.Icon size={24} />
                                 </div>
-                                <p className="text-[#D2DDD4] text-sm leading-relaxed">{chap.body}</p>
+                                <p className="text-[#6B6358] text-sm leading-relaxed">{chap.body}</p>
                             </div>
-                        </article>
+                        </motion.article>
                     ))}
                 </div>
             </div>
