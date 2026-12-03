@@ -1,55 +1,50 @@
 "use client"
 
-import { useState, useEffect } from 'react';
-import { Plus, Edit, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import Image from 'next/image';
+import { Plus, Edit, Trash2, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CATEGORIES } from '@/lib/constants';
 import { useMenu } from '@/context/MenuContext';
 import { useToast } from '@/context/ToastContext';
 import type { MenuItem } from '@/lib/types';
+import {
+    EditorialInput,
+    EditorialLabel,
+    MagneticButton,
+    SPRING_TACTILE,
+    EASE_EXPO,
+} from '@/components/ui/MotionPrimitives';
 
 interface AddEditModalProps {
-    isOpen: boolean;
     onClose: () => void;
     onSave: (item: MenuItem) => void;
     editItem?: MenuItem | null;
 }
 
-function AddEditModal({ isOpen, onClose, onSave, editItem }: AddEditModalProps) {
-    const [formData, setFormData] = useState({
-        name: '',
-        price: '',
-        category: 'Main Course',
-        rating: 4.5,
-        image: '',
-        description: '',
-        discount: ''
-    });
-
-    useEffect(() => {
-        if (editItem) {
-            setFormData({
-                name: editItem.name,
-                price: editItem.price.toString(),
-                category: editItem.category,
-                rating: editItem.rating,
-                image: editItem.image,
-                description: editItem.description,
-                discount: editItem.discount ? editItem.discount.toString() : ''
-            });
-        } else {
-            setFormData({
-                name: '',
-                price: '',
-                category: 'Main Course',
-                rating: 4.5,
-                image: '',
-                description: '',
-                discount: ''
-            });
-        }
-    }, [editItem, isOpen]);
-
-    if (!isOpen) return null;
+function AddEditModal({ onClose, onSave, editItem }: AddEditModalProps) {
+    const shouldReduceMotion = useReducedMotion();
+    const [formData, setFormData] = useState(() =>
+        editItem
+            ? {
+                  name: editItem.name,
+                  price: editItem.price.toString(),
+                  category: editItem.category,
+                  rating: editItem.rating,
+                  image: editItem.image,
+                  description: editItem.description,
+                  discount: editItem.discount ? editItem.discount.toString() : '',
+              }
+            : {
+                  name: '',
+                  price: '',
+                  category: 'Main Course',
+                  rating: 4.5,
+                  image: '',
+                  description: '',
+                  discount: '',
+              }
+    );
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -61,37 +56,64 @@ function AddEditModal({ isOpen, onClose, onSave, editItem }: AddEditModalProps) 
             rating: formData.rating,
             image: formData.image,
             description: formData.description,
-            discount: formData.discount ? parseInt(formData.discount) : undefined
+            discount: formData.discount ? parseInt(formData.discount) : undefined,
         };
         onSave(item);
         onClose();
     };
 
     return (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in">
-            <div className="bg-neutral-900 border border-neutral-800 rounded-[40px] p-10 max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-scale-in">
-                <h2 className="text-3xl font-black text-white mb-8">{editItem ? 'Edit Item' : 'Add New Item'}</h2>
+        <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: EASE_EXPO }}
+            data-lenis-prevent
+            className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+        >
+            <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.95, y: 8 }}
+                transition={SPRING_TACTILE}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="menu-item-modal-title"
+                className="bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-6 sm:p-10 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[var(--shadow-card)]"
+            >
+                <div className="flex items-center justify-between mb-7">
+                    <h2 id="menu-item-modal-title" className="font-display text-3xl font-semibold text-ivory">
+                        {editItem ? 'Edit Dish' : 'Add New Dish'}
+                    </h2>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        aria-label="Close modal"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-stone hover:text-ivory hover:bg-obsidian-800 transition cursor-pointer"
+                    >
+                        <X size={20} />
+                    </button>
+                </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-2 gap-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                            <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Item Name</label>
-                            <input
+                            <EditorialLabel>Item Name</EditorialLabel>
+                            <EditorialInput
                                 type="text"
                                 required
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
                                 placeholder="Grilled Salmon"
                             />
                         </div>
 
                         <div>
-                            <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Category</label>
+                            <EditorialLabel>Category</EditorialLabel>
                             <select
                                 value={formData.category}
                                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
+                                className="w-full min-h-[48px] bg-obsidian-950/90 border border-[var(--border-subtle)] rounded-[var(--radius-sm)] px-4 py-3 text-ivory focus:outline-none focus:border-gold-400 transition"
                             >
                                 {CATEGORIES.filter(c => c !== 'All').map(cat => (
                                     <option key={cat} value={cat}>{cat}</option>
@@ -100,76 +122,75 @@ function AddEditModal({ isOpen, onClose, onSave, editItem }: AddEditModalProps) 
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                            <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Price (Rs)</label>
-                            <input
+                            <EditorialLabel>Price (Rs)</EditorialLabel>
+                            <EditorialInput
                                 type="number"
                                 step="0.01"
                                 required
                                 value={formData.price}
                                 onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
                                 placeholder="24.99"
                             />
                         </div>
 
                         <div>
-                            <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Discount (%) - Optional</label>
-                            <input
+                            <EditorialLabel>Discount (%) - Optional</EditorialLabel>
+                            <EditorialInput
                                 type="number"
                                 min="0"
                                 max="100"
                                 value={formData.discount}
                                 onChange={(e) => setFormData({ ...formData, discount: e.target.value })}
-                                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
                                 placeholder="0"
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Image URL</label>
-                        <input
+                        <EditorialLabel>Image URL</EditorialLabel>
+                        <EditorialInput
                             type="url"
                             required
                             value={formData.image}
                             onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                            className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
                             placeholder="https://example.com/image.jpg"
                         />
                     </div>
 
                     <div>
-                        <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Description</label>
+                        <EditorialLabel>Description</EditorialLabel>
                         <textarea
                             required
                             rows={3}
                             value={formData.description}
                             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                            className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition resize-none"
+                            className="w-full bg-obsidian-950/90 border border-[var(--border-subtle)] rounded-[var(--radius-sm)] px-4 py-3 text-ivory placeholder:text-[#665f55] focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400/40 transition resize-none"
                             placeholder="Delicious grilled salmon with herbs..."
                         />
                     </div>
 
-                    <div className="flex gap-4">
-                        <button
+                    <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                        <MagneticButton
                             type="submit"
-                            className="flex-1 py-4 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl transition"
+                            variant="primary"
+                            className="flex-1 py-3.5 text-xs uppercase tracking-[0.16em] font-bold"
                         >
-                            {editItem ? 'UPDATE ITEM' : 'ADD ITEM'}
-                        </button>
-                        <button
+                            {editItem ? 'Update Item' : 'Add Item'}
+                        </MagneticButton>
+                        <MagneticButton
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-4 bg-neutral-800 hover:bg-neutral-700 text-white font-black rounded-xl transition"
+                            variant="subtle"
+                            className="flex-1 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold"
                         >
-                            CANCEL
-                        </button>
+                            Cancel
+                        </MagneticButton>
                     </div>
                 </form>
-            </div>
-        </div>
+            </motion.div>
+        </motion.div>
     );
 }
 
@@ -205,24 +226,34 @@ export default function MenuManagement() {
 
     return (
         <div className="space-y-8">
-            <div className="flex items-center justify-between">
-                <h2 className="text-3xl font-black text-white">Menu Management</h2>
-                <button
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ivory">
+                        Menu Catalogue
+                    </h2>
+                    <p className="text-stone text-sm">
+                        {filteredItems.length} {filteredItems.length === 1 ? 'dish' : 'dishes'} displayed
+                    </p>
+                </div>
+                <MagneticButton
                     onClick={() => { setEditItem(null); setShowModal(true); }}
-                    className="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl transition flex items-center gap-2"
+                    variant="primary"
+                    className="px-6 py-3 text-xs uppercase tracking-[0.16em] font-bold self-start sm:self-auto"
                 >
-                    <Plus size={20} /> ADD NEW ITEM
-                </button>
+                    <Plus size={16} />
+                    <span>Add New Item</span>
+                </MagneticButton>
             </div>
 
-            <div className="flex gap-3 flex-wrap">
+            <div className="flex gap-2.5 flex-wrap">
                 {CATEGORIES.map(cat => (
                     <button
                         key={cat}
+                        type="button"
                         onClick={() => setSelectedCategory(cat)}
-                        className={`px-6 py-3 rounded-xl font-bold transition Rs {selectedCategory === cat
-                                ? 'bg-amber-500 text-white'
-                                : 'bg-neutral-800 text-neutral-400 hover:bg-neutral-700'
+                        className={`min-h-[44px] px-5 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition cursor-pointer border ${selectedCategory === cat
+                            ? 'bg-gold-400 text-obsidian-950 border-gold-300 shadow-[var(--shadow-glow)]'
+                            : 'bg-obsidian-900 text-stone border-[var(--border-subtle)] hover:text-ivory hover:border-[var(--border-gold)]'
                             }`}
                     >
                         {cat}
@@ -232,47 +263,67 @@ export default function MenuManagement() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredItems.map(item => (
-                    <div key={item.id} className="bg-neutral-900 border border-neutral-800 rounded-3xl overflow-hidden group">
-                        <div className="relative h-48">
-                            <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                            {item.discount && (
-                                <div className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                    <div
+                        key={item.id}
+                        className="bg-obsidian-900 border border-[var(--border-subtle)] hover:border-[var(--border-gold)] rounded-[var(--radius-md)] overflow-hidden transition-colors shadow-[var(--shadow-card)] flex flex-col"
+                    >
+                        <div className="relative h-48 editorial-photo">
+                            <Image
+                                src={item.image}
+                                alt={item.name}
+                                fill
+                                unoptimized
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                className="object-cover"
+                            />
+                            {item.discount ? (
+                                <div className="absolute top-3 right-3 z-10 bg-[#b83b35] text-ivory px-3 py-1 rounded-full font-mono text-xs font-bold">
                                     -{item.discount}%
                                 </div>
-                            )}
+                            ) : null}
                         </div>
-                        <div className="p-6">
-                            <div className="text-amber-500 text-xs font-bold uppercase mb-2">{item.category}</div>
-                            <h3 className="text-xl font-bold text-white mb-2">{item.name}</h3>
-                            <p className="text-neutral-400 text-sm mb-4 line-clamp-2">{item.description}</p>
-                            <div className="flex items-center justify-between mb-4">
-                                <span className="text-2xl font-black text-white">Rs {item.price.toFixed(2)}</span>
+                        <div className="p-6 flex flex-col flex-1">
+                            <div className="text-sage-300 text-[10px] font-bold uppercase tracking-[0.2em] mb-1.5">
+                                {item.category}
                             </div>
-                            <div className="flex gap-2">
-                                <button
-                                    onClick={() => { setEditItem(item); setShowModal(true); }}
-                                    className="flex-1 py-2 bg-neutral-800 hover:bg-neutral-700 text-white font-bold rounded-xl transition flex items-center justify-center gap-2"
-                                >
-                                    <Edit size={16} /> Edit
-                                </button>
-                                <button
-                                    onClick={() => handleDeleteItem(item.id)}
-                                    className="flex-1 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-bold rounded-xl transition flex items-center justify-center gap-2"
-                                >
-                                    <Trash2 size={16} /> Delete
-                                </button>
+                            <h3 className="font-display text-xl font-semibold text-ivory mb-2">{item.name}</h3>
+                            <p className="text-stone text-sm mb-4 line-clamp-2 leading-relaxed">{item.description}</p>
+                            <div className="mt-auto pt-4 border-t border-[var(--border-subtle)] space-y-4">
+                                <div className="font-mono text-xl font-bold text-gold-400 tabular-nums">
+                                    Rs {item.price.toFixed(2)}
+                                </div>
+                                <div className="flex gap-2.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => { setEditItem(item); setShowModal(true); }}
+                                        className="flex-1 min-h-[44px] py-2 bg-obsidian-800 hover:bg-[#27231e] border border-[var(--border-subtle)] text-ivory text-xs uppercase tracking-wider font-semibold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+                                    >
+                                        <Edit size={15} /> Edit
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleDeleteItem(item.id)}
+                                        className="flex-1 min-h-[44px] py-2 bg-[#d95b54]/10 hover:bg-[#d95b54]/20 border border-[#d95b54]/30 text-[#e87972] text-xs uppercase tracking-wider font-semibold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+                                    >
+                                        <Trash2 size={15} /> Delete
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 ))}
             </div>
 
-            <AddEditModal
-                isOpen={showModal}
-                onClose={() => { setShowModal(false); setEditItem(null); }}
-                onSave={editItem ? handleEditItem : handleAddItem}
-                editItem={editItem}
-            />
+            <AnimatePresence>
+                {showModal && (
+                    <AddEditModal
+                        key={editItem ? `edit-${editItem.id}` : 'create'}
+                        onClose={() => { setShowModal(false); setEditItem(null); }}
+                        onSave={editItem ? handleEditItem : handleAddItem}
+                        editItem={editItem}
+                    />
+                )}
+            </AnimatePresence>
         </div>
     );
 }
