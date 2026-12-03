@@ -1,6 +1,8 @@
 "use client"
 
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
+import Lenis from 'lenis';
 import { MotionConfig, motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
 
 function subscribeFinePointer(callback: () => void) {
@@ -64,9 +66,48 @@ function CustomCursor() {
     );
 }
 
+function SmoothScrollManager() {
+    const shouldReduceMotion = useReducedMotion();
+    const isFinePointer = useSyncExternalStore(
+        subscribeFinePointer,
+        getFinePointerSnapshot,
+        getServerSnapshot
+    );
+    const pathname = usePathname();
+
+    useEffect(() => {
+        if (shouldReduceMotion || !isFinePointer || typeof window === 'undefined') return;
+
+        const lenis = new Lenis({
+            duration: 1.05,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+        });
+
+        let rafId = 0;
+        const raf = (time: number) => {
+            lenis.raf(time);
+            rafId = requestAnimationFrame(raf);
+        };
+        rafId = requestAnimationFrame(raf);
+
+        return () => {
+            cancelAnimationFrame(rafId);
+            lenis.destroy();
+        };
+    }, [shouldReduceMotion, isFinePointer]);
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+
+    return null;
+}
+
 export default function ThemeMotionShell({ children }: { children: React.ReactNode }) {
     return (
         <MotionConfig reducedMotion="user">
+            <SmoothScrollManager />
             <div className="grain-overlay" aria-hidden="true" />
             <CustomCursor />
             {children}
