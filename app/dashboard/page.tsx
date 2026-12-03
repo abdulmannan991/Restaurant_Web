@@ -24,13 +24,15 @@ export default function DashboardPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen pt-32 pb-20 px-4 sm:px-6 max-w-7xl mx-auto space-y-6">
+            <div className="bg-[#FBF7EF] text-[#1E1A16] min-h-screen pt-32 pb-20 px-4 sm:px-6">
+                <div className="max-w-7xl mx-auto space-y-6">
                 <EditorialSkeleton className="h-14 w-72" />
                 <EditorialSkeleton className="h-12 w-96" />
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <EditorialSkeleton className="h-64" />
                     <EditorialSkeleton className="h-64" />
                     <EditorialSkeleton className="h-64" />
+                </div>
                 </div>
             </div>
         );
@@ -41,7 +43,8 @@ export default function DashboardPage() {
     }
 
     return (
-        <div className="pt-28 sm:pt-36 pb-24 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen">
+        <div className="bg-[#FBF7EF] text-[#1E1A16] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 min-h-screen">
+            <div className="max-w-7xl mx-auto">
             <div className="mb-10 pb-8 border-b border-[rgba(30,26,22,0.10)] flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>
                     <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold mb-3">
@@ -110,6 +113,7 @@ export default function DashboardPage() {
             >
                 {activeTab === 'menu' ? <MenuManagement /> : <OrderManagement />}
             </motion.div>
+            </div>
         </div>
     );
 }

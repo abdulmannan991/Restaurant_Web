@@ -55,7 +55,8 @@ export default function ProductDetail({ product }: ProductDetailProps) {
         : product.price;
 
     return (
-        <div className="pt-28 sm:pt-36 pb-28 md:pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="bg-[#FBF7EF] text-[#1E1A16] pt-28 sm:pt-36 pb-28 md:pb-24 px-4 sm:px-6 min-h-screen">
+            <div className="max-w-7xl mx-auto">
             <Link
                 href="/menu"
                 className="inline-flex items-center gap-2 min-h-[44px] text-xs uppercase tracking-[0.18em] text-[#6B6358] hover:text-[#B4521F] transition-colors mb-8 font-semibold"
@@ -276,6 +277,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                 primaryLabel={`Add • Rs ${(finalPrice * qty).toFixed(2)}`}
                 onPrimaryClick={handleAddToCart}
             />
+            </div>
         </div>
     );
 }

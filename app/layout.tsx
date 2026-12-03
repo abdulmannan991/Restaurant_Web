@@ -38,7 +38,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${plusJakartaSans.variable} ${geistMono.variable}`}
+      className={`${fraunces.variable} ${plusJakartaSans.variable} ${geistMono.variable} bg-[#FBF7EF] text-[#1E1A16]`}
     >
       <body className="antialiased min-h-screen bg-[#FBF7EF] text-[#1E1A16] font-sans selection:bg-[#B4521F] selection:text-white">
         <ThemeMotionShell>
@@ -46,7 +46,7 @@ export default function RootLayout({
             <MenuProvider>
               <ToastProvider>
                 <Navbar />
-                <main>{children}</main>
+                <main className="min-h-screen bg-[#FBF7EF] text-[#1E1A16]">{children}</main>
                 <Footer />
               </ToastProvider>
             </MenuProvider>

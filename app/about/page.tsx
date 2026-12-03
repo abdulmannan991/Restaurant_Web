@@ -54,7 +54,7 @@ const CHEFS = [
 
 export default function AboutPage() {
     return (
-        <div className="pt-28 sm:pt-36 pb-10">
+        <div className="bg-[#FBF7EF] text-[#1E1A16] pt-28 sm:pt-36 pb-10">
             <section className="max-w-7xl mx-auto px-4 sm:px-6 mb-20 sm:mb-28">
                 <div className="relative mb-14 pb-8 border-b border-[rgba(30,26,22,0.10)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                     <div>

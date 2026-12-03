@@ -21,7 +21,8 @@ export default function MenuList() {
     );
 
     return (
-        <div className="pt-28 sm:pt-36 pb-28 md:pb-24 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen">
+        <div className="bg-[#FBF7EF] text-[#1E1A16] pt-28 sm:pt-36 pb-28 md:pb-24 px-4 sm:px-6 min-h-screen">
+            <div className="max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8 pb-8 border-b border-[rgba(30,26,22,0.10)]">
                 <div>
                     <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold mb-3">
@@ -97,6 +98,7 @@ export default function MenuList() {
                 cartCount={cart.length}
                 primaryLabel={cart.length > 0 ? `View Bag (${cart.length})` : 'Open Your Bag'}
             />
+            </div>
         </div>
     );
 }

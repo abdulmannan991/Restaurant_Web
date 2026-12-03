@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  /* Ivory Garden Palette (Light-first with Deep Sage & Ink feature bands) */
+  color-scheme: light;
+  /* Ivory Garden Palette (Light-first with Botanical Sage & Warm Cream) */
   --bg-base: #fbf7ef;
   --surface: #ffffff;
   --surface-alt: #f4eedf;

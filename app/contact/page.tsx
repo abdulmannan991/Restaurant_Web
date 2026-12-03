@@ -42,7 +42,8 @@ export default function ContactPage() {
     };
 
     return (
-        <div className="pt-28 sm:pt-36 pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="bg-[#FBF7EF] text-[#1E1A16] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 min-h-screen">
+            <div className="max-w-7xl mx-auto">
             <div className="mb-14 pb-8 border-b border-[rgba(30,26,22,0.10)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div>
                     <span className="text-[11px] uppercase tracking-[0.24em] text-[#B4521F] font-semibold block mb-3">
@@ -144,6 +145,7 @@ export default function ContactPage() {
                         </motion.div>
                     ))}
                 </div>
+            </div>
             </div>
         </div>
     );

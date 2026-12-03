@@ -70,7 +70,8 @@ export default function CartView() {
 
     if (orderPlaced) {
         return (
-            <div className="pt-32 pb-20 px-4 max-w-3xl mx-auto min-h-screen flex items-center justify-center">
+            <div className="bg-[#FBF7EF] text-[#1E1A16] pt-32 pb-20 px-4 min-h-screen flex items-center justify-center">
+                <div className="max-w-3xl mx-auto w-full">
                 <motion.div
                     initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -147,13 +148,15 @@ export default function CartView() {
                         </Link>
                     </div>
                 </motion.div>
+                </div>
             </div>
         );
     }
 
     return (
         <>
-            <div className="pt-28 sm:pt-36 pb-24 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen">
+            <div className="bg-[#FBF7EF] text-[#1E1A16] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 min-h-screen">
+                <div className="max-w-7xl mx-auto">
                 <div className="mb-10 pb-6 border-b border-[rgba(30,26,22,0.10)] flex items-end justify-between gap-4">
                     <div>
                         <span className="text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold block mb-2">
@@ -331,6 +334,7 @@ export default function CartView() {
                         </div>
                     </div>
                 )}
+                </div>
             </div>
 
             <CheckoutModal
