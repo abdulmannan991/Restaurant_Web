@@ -69,7 +69,7 @@ function AddEditModal({ onClose, onSave, editItem }: AddEditModalProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE_EXPO }}
             data-lenis-prevent
-            className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-[#1E1A16]/55 backdrop-blur-md z-50 flex items-center justify-center p-4"
         >
             <motion.div
                 initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94, y: 12 }}
@@ -79,17 +79,17 @@ function AddEditModal({ onClose, onSave, editItem }: AddEditModalProps) {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="menu-item-modal-title"
-                className="bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-6 sm:p-10 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[var(--shadow-card)]"
+                className="bg-[#FFFFFF] border border-[rgba(30,26,22,0.12)] rounded-[var(--radius-lg)] p-6 sm:p-10 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[var(--shadow-card)]"
             >
                 <div className="flex items-center justify-between mb-7">
-                    <h2 id="menu-item-modal-title" className="font-display text-3xl font-semibold text-ivory">
+                    <h2 id="menu-item-modal-title" className="font-display text-3xl font-semibold text-[#1E1A16]">
                         {editItem ? 'Edit Dish' : 'Add New Dish'}
                     </h2>
                     <button
                         type="button"
                         onClick={onClose}
                         aria-label="Close modal"
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-stone hover:text-ivory hover:bg-obsidian-800 transition cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#6B6358] hover:text-[#1E1A16] hover:bg-[#F4EEDF] transition cursor-pointer"
                     >
                         <X size={20} />
                     </button>
@@ -113,7 +113,7 @@ function AddEditModal({ onClose, onSave, editItem }: AddEditModalProps) {
                             <select
                                 value={formData.category}
                                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                                className="w-full min-h-[48px] bg-obsidian-950/90 border border-[var(--border-subtle)] rounded-[var(--radius-sm)] px-4 py-3 text-ivory focus:outline-none focus:border-gold-400 transition"
+                                className="w-full min-h-[48px] bg-[#FBF7EF] border border-[rgba(30,26,22,0.14)] rounded-[var(--radius-sm)] px-4 py-3 text-[#1E1A16] focus:outline-none focus:border-[#B4521F] transition"
                             >
                                 {CATEGORIES.filter(c => c !== 'All').map(cat => (
                                     <option key={cat} value={cat}>{cat}</option>
@@ -166,7 +166,7 @@ function AddEditModal({ onClose, onSave, editItem }: AddEditModalProps) {
                             rows={3}
                             value={formData.description}
                             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                            className="w-full bg-obsidian-950/90 border border-[var(--border-subtle)] rounded-[var(--radius-sm)] px-4 py-3 text-ivory placeholder:text-[#665f55] focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400/40 transition resize-none"
+                            className="w-full bg-[#FBF7EF] border border-[rgba(30,26,22,0.14)] rounded-[var(--radius-sm)] px-4 py-3 text-[#1E1A16] placeholder:text-[#8E8579] focus:outline-none focus:border-[#B4521F] focus:ring-2 focus:ring-[#B4521F]/20 transition resize-none"
                             placeholder="Delicious grilled salmon with herbs..."
                         />
                     </div>
@@ -228,10 +228,10 @@ export default function MenuManagement() {
         <div className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ivory">
+                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E1A16]">
                         Menu Catalogue
                     </h2>
-                    <p className="text-stone text-sm">
+                    <p className="text-[#6B6358] text-sm">
                         {filteredItems.length} {filteredItems.length === 1 ? 'dish' : 'dishes'} displayed
                     </p>
                 </div>
@@ -252,8 +252,8 @@ export default function MenuManagement() {
                         type="button"
                         onClick={() => setSelectedCategory(cat)}
                         className={`min-h-[44px] px-5 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition cursor-pointer border ${selectedCategory === cat
-                            ? 'bg-gold-400 text-obsidian-950 border-gold-300 shadow-[var(--shadow-glow)]'
-                            : 'bg-obsidian-900 text-stone border-[var(--border-subtle)] hover:text-ivory hover:border-[var(--border-gold)]'
+                            ? 'bg-[#B4521F] text-white border-[#B4521F] shadow-[var(--shadow-cta)]'
+                            : 'bg-[#FFFFFF] text-[#6B6358] border-[rgba(30,26,22,0.12)] hover:text-[#1E1A16] hover:border-[rgba(180,82,31,0.3)]'
                             }`}
                     >
                         {cat}
@@ -265,7 +265,7 @@ export default function MenuManagement() {
                 {filteredItems.map(item => (
                     <div
                         key={item.id}
-                        className="bg-obsidian-900 border border-[var(--border-subtle)] hover:border-[var(--border-gold)] rounded-[var(--radius-md)] overflow-hidden transition-colors shadow-[var(--shadow-card)] flex flex-col"
+                        className="bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] hover:border-[rgba(180,82,31,0.3)] rounded-[var(--radius-md)] overflow-hidden transition-colors shadow-[var(--shadow-card)] flex flex-col"
                     >
                         <div className="relative h-48 editorial-photo">
                             <Image
@@ -277,33 +277,33 @@ export default function MenuManagement() {
                                 className="object-cover"
                             />
                             {item.discount ? (
-                                <div className="absolute top-3 right-3 z-10 bg-[#b83b35] text-ivory px-3 py-1 rounded-full font-mono text-xs font-bold">
+                                <div className="absolute top-3 right-3 z-10 bg-[#B4521F] text-white px-3 py-1 rounded-full font-mono text-xs font-bold">
                                     -{item.discount}%
                                 </div>
                             ) : null}
                         </div>
                         <div className="p-6 flex flex-col flex-1">
-                            <div className="text-sage-300 text-[10px] font-bold uppercase tracking-[0.2em] mb-1.5">
+                            <div className="inline-block self-start px-2.5 py-0.5 rounded-full bg-[#E4ECE3] text-[#3F5A46] text-[10px] font-bold uppercase tracking-[0.18em] mb-2">
                                 {item.category}
                             </div>
-                            <h3 className="font-display text-xl font-semibold text-ivory mb-2">{item.name}</h3>
-                            <p className="text-stone text-sm mb-4 line-clamp-2 leading-relaxed">{item.description}</p>
-                            <div className="mt-auto pt-4 border-t border-[var(--border-subtle)] space-y-4">
-                                <div className="font-mono text-xl font-bold text-gold-400 tabular-nums">
+                            <h3 className="font-display text-xl font-semibold text-[#1E1A16] mb-2">{item.name}</h3>
+                            <p className="text-[#6B6358] text-sm mb-4 line-clamp-2 leading-relaxed">{item.description}</p>
+                            <div className="mt-auto pt-4 border-t border-[rgba(30,26,22,0.08)] space-y-4">
+                                <div className="font-mono text-xl font-bold text-[#B4521F] tabular-nums">
                                     Rs {item.price.toFixed(2)}
                                 </div>
                                 <div className="flex gap-2.5">
                                     <button
                                         type="button"
                                         onClick={() => { setEditItem(item); setShowModal(true); }}
-                                        className="flex-1 min-h-[44px] py-2 bg-obsidian-800 hover:bg-[#27231e] border border-[var(--border-subtle)] text-ivory text-xs uppercase tracking-wider font-semibold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+                                        className="flex-1 min-h-[44px] py-2 bg-[#F4EEDF] hover:bg-[#EAE1CE] border border-[rgba(30,26,22,0.10)] text-[#1E1A16] text-xs uppercase tracking-wider font-semibold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
                                     >
                                         <Edit size={15} /> Edit
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => handleDeleteItem(item.id)}
-                                        className="flex-1 min-h-[44px] py-2 bg-[#d95b54]/10 hover:bg-[#d95b54]/20 border border-[#d95b54]/30 text-[#e87972] text-xs uppercase tracking-wider font-semibold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+                                        className="flex-1 min-h-[44px] py-2 bg-[#F3D9CF]/60 hover:bg-[#F3D9CF] border border-[#B8332A]/25 text-[#B8332A] text-xs uppercase tracking-wider font-semibold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
                                     >
                                         <Trash2 size={15} /> Delete
                                     </button>

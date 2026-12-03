@@ -18,10 +18,6 @@ interface MagneticButtonProps {
     ariaLabel?: string;
 }
 
-/**
- * Tactile button with anticipation dip on press (~0.96), squash-and-stretch spring release,
- * and subtle magnetic pointer pull on fine-pointer desktops.
- */
 export function MagneticButton({
     children,
     className = "",
@@ -54,13 +50,13 @@ export function MagneticButton({
 
     const variantStyles: Record<NonNullable<MagneticButtonProps['variant']>, string> = {
         primary:
-            "bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-semibold shadow-[var(--shadow-glow)] border border-gold-300/40",
+            "bg-[#B4521F] hover:bg-[#964116] text-white font-semibold shadow-[var(--shadow-cta)] border border-[#964116]/30",
         ghost:
-            "bg-transparent hover:bg-obsidian-800/80 text-ivory border border-[var(--border-gold)] hover:border-gold-400",
+            "bg-white/75 hover:bg-[#F4EEDF] text-[#1E1A16] border border-[rgba(30,26,22,0.18)] hover:border-[#B4521F]",
         sage:
-            "bg-sage-900 hover:bg-sage-700 text-ivory border border-sage-500/40 shadow-[var(--shadow-sage)]",
+            "bg-[#3F5A46] hover:bg-[#2F4635] text-white font-semibold border border-[#3F5A46]",
         subtle:
-            "bg-obsidian-800 hover:bg-[#24211c] text-ivory border border-[var(--border-subtle)]",
+            "bg-[#F4EEDF] hover:bg-[#EAE1CE] text-[#1E1A16] border border-[rgba(30,26,22,0.10)]",
     };
 
     return (
@@ -94,9 +90,6 @@ interface EditorialPillProps {
     className?: string;
 }
 
-/**
- * Pose-to-pose state pill (rest / hover / pressed / active) with tactile spring.
- */
 export function EditorialPill({ children, active = false, onClick, className = "" }: EditorialPillProps) {
     const shouldReduceMotion = useReducedMotion();
     return (
@@ -108,8 +101,8 @@ export function EditorialPill({ children, active = false, onClick, className = "
             transition={{ duration: 0.18, ease: EASE_EXPO }}
             className={`relative min-h-[44px] px-5 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold whitespace-nowrap transition-colors duration-200 cursor-pointer border ${
                 active
-                    ? 'bg-gold-500 text-obsidian-950 border-gold-300 shadow-[var(--shadow-glow)]'
-                    : 'bg-obsidian-900/90 text-stone hover:text-ivory border-[var(--border-subtle)] hover:border-[var(--border-gold)]'
+                    ? 'bg-[#B4521F] text-white border-[#B4521F] shadow-[var(--shadow-cta)]'
+                    : 'bg-white text-[#6B6358] hover:text-[#1E1A16] border-[rgba(30,26,22,0.12)] hover:border-[rgba(30,26,22,0.28)]'
             } ${className}`}
         >
             {children}
@@ -126,10 +119,10 @@ interface EditorialCardProps {
 export function EditorialCard({ children, className = "", highlight = false }: EditorialCardProps) {
     return (
         <div
-            className={`relative bg-obsidian-900/95 border rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] transition-colors duration-300 ${
+            className={`relative bg-white border rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] transition-colors duration-300 ${
                 highlight
-                    ? 'border-[var(--border-gold)]'
-                    : 'border-[var(--border-subtle)] hover:border-[var(--border-gold)]'
+                    ? 'border-[rgba(180,82,31,0.35)]'
+                    : 'border-[rgba(30,26,22,0.10)] hover:border-[rgba(180,82,31,0.3)]'
             } ${className}`}
         >
             {children}
@@ -141,14 +134,14 @@ export function EditorialInput(props: React.InputHTMLAttributes<HTMLInputElement
     return (
         <input
             {...props}
-            className={`w-full min-h-[48px] bg-obsidian-950/90 border border-[var(--border-subtle)] rounded-[var(--radius-sm)] px-4 py-3 text-ivory placeholder:text-[#665f55] focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400/40 transition-all duration-200 disabled:opacity-50 ${props.className || ""}`}
+            className={`w-full min-h-[48px] bg-[#FBF7EF] border border-[rgba(30,26,22,0.14)] rounded-[var(--radius-sm)] px-4 py-3 text-[#1E1A16] placeholder:text-[#8E8579] focus:outline-none focus:border-[#B4521F] focus:ring-2 focus:ring-[#B4521F]/20 transition-all duration-200 disabled:opacity-50 ${props.className || ""}`}
         />
     );
 }
 
 export function EditorialLabel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
     return (
-        <label className={`block text-[11px] font-semibold uppercase tracking-[0.16em] text-stone mb-2 ${className}`}>
+        <label className={`block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6B6358] mb-2 ${className}`}>
             {children}
         </label>
     );
@@ -156,15 +149,12 @@ export function EditorialLabel({ children, className = "" }: { children: React.R
 
 export function EditorialSkeleton({ className = "h-12 w-full" }: { className?: string }) {
     return (
-        <div className={`relative overflow-hidden rounded-[var(--radius-md)] bg-obsidian-900 border border-[var(--border-subtle)] ${className}`}>
-            <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-gold-400/10 to-transparent" />
+        <div className={`relative overflow-hidden rounded-[var(--radius-md)] bg-[#F4EEDF] border border-[rgba(30,26,22,0.08)] ${className}`}>
+            <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent" />
         </div>
     );
 }
 
-/**
- * Animated mono digit/currency display for smooth numeric transitions.
- */
 export function RollingNumber({
     value,
     prefix = "Rs ",

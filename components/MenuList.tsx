@@ -22,17 +22,16 @@ export default function MenuList() {
 
     return (
         <div className="pt-28 sm:pt-36 pb-28 md:pb-24 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen">
-            {/* Editorial Header + Sliding Category Filter */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8 pb-8 border-b border-[var(--border-subtle)]">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8 pb-8 border-b border-[rgba(30,26,22,0.10)]">
                 <div>
-                    <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold mb-3">
+                    <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold mb-3">
                         <SculptedClocheIcon size={18} />
                         <span>Seasonal Carte</span>
                     </div>
-                    <h1 className="font-display text-4xl sm:text-6xl font-semibold text-ivory tracking-tight leading-none mb-3">
-                        Our Culinary <span className="italic text-gold-400">Art</span>
+                    <h1 className="font-display text-4xl sm:text-6xl font-semibold text-[#1E1A16] tracking-tight leading-none mb-3">
+                        Our Culinary <span className="italic text-[#B4521F]">Art</span>
                     </h1>
-                    <p className="text-stone text-base sm:text-lg max-w-xl">
+                    <p className="text-[#6B6358] text-base sm:text-lg max-w-xl">
                         Curated dishes crafted daily by our Michelin-trained brigade.
                     </p>
                 </div>
@@ -41,7 +40,7 @@ export default function MenuList() {
                 <div
                     role="tablist"
                     aria-label="Menu categories"
-                    className="flex gap-1.5 max-w-full overflow-x-auto scrollbar-hide bg-obsidian-900/70 border border-[var(--border-subtle)] rounded-full p-1.5"
+                    className="flex gap-1.5 max-w-full overflow-x-auto scrollbar-hide bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] rounded-full p-1.5 shadow-sm"
                 >
                     {CATEGORIES.map(cat => {
                         const isActive = activeCategory === cat;
@@ -53,14 +52,14 @@ export default function MenuList() {
                                 aria-selected={isActive}
                                 onClick={() => setActiveCategory(cat)}
                                 className={`relative min-h-[44px] px-5 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                                    isActive ? 'text-obsidian-950' : 'text-stone hover:text-ivory'
+                                    isActive ? 'text-white' : 'text-[#6B6358] hover:text-[#1E1A16]'
                                 }`}
                             >
                                 {isActive && (
                                     <motion.span
                                         layoutId="menu-category-pill"
                                         transition={SPRING_TACTILE}
-                                        className="absolute inset-0 rounded-full bg-gold-400 shadow-[var(--shadow-glow)] -z-10"
+                                        className="absolute inset-0 rounded-full bg-[#B4521F] shadow-[var(--shadow-cta)]"
                                     />
                                 )}
                                 <span className="relative z-10">{cat}</span>
@@ -77,9 +76,9 @@ export default function MenuList() {
                     ))}
                 </div>
             ) : filteredItems.length === 0 ? (
-                <div className="bg-obsidian-900 border border-[var(--border-subtle)] rounded-[var(--radius-lg)] p-16 text-center">
-                    <p className="font-display text-2xl text-ivory mb-2">No dishes in this category yet</p>
-                    <p className="text-stone text-sm">Select another course filter above to explore our menu.</p>
+                <div className="bg-white border border-[rgba(30,26,22,0.10)] rounded-[var(--radius-lg)] p-16 text-center shadow-[var(--shadow-card)]">
+                    <p className="font-display text-2xl text-[#1E1A16] mb-2">No dishes in this category yet</p>
+                    <p className="text-[#6B6358] text-sm">Select another course filter above to explore our menu.</p>
                 </div>
             ) : (
                 <motion.div

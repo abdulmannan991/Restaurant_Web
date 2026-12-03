@@ -43,33 +43,32 @@ export default function ContactPage() {
 
     return (
         <div className="pt-28 sm:pt-36 pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
-            <div className="mb-14 pb-8 border-b border-[var(--border-subtle)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="mb-14 pb-8 border-b border-[rgba(30,26,22,0.10)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div>
-                    <span className="text-[11px] uppercase tracking-[0.24em] text-gold-400 font-semibold block mb-3">
+                    <span className="text-[11px] uppercase tracking-[0.24em] text-[#B4521F] font-semibold block mb-3">
                         Concierge Desk
                     </span>
-                    <h1 className="font-display text-5xl sm:text-7xl font-semibold text-ivory tracking-tight leading-[0.95]">
-                        Get In <span className="italic text-gold-400">Touch</span>
+                    <h1 className="font-display text-5xl sm:text-7xl font-semibold text-[#1E1A16] tracking-tight leading-[0.95]">
+                        Get In <span className="italic text-[#B4521F]">Touch</span>
                     </h1>
                 </div>
-                <p className="text-stone text-base sm:text-lg max-w-md">
+                <p className="text-[#6B6358] text-base sm:text-lg max-w-md">
                     Have questions or want to make a reservation? We&apos;d love to hear from you.
                 </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-                {/* Contact Form */}
                 <motion.div
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55, ease: EASE_EXPO }}
-                    className="lg:col-span-7 bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-7 sm:p-10 shadow-[var(--shadow-card)]"
+                    className="lg:col-span-7 bg-[#FFFFFF] border border-[rgba(30,26,22,0.12)] rounded-[var(--radius-lg)] p-7 sm:p-10 shadow-[var(--shadow-card)]"
                 >
                     <div className="flex items-center gap-3 mb-7">
-                        <div className="w-11 h-11 rounded-2xl bg-obsidian-950 border border-[var(--border-gold)] flex items-center justify-center">
+                        <div className="w-11 h-11 rounded-2xl bg-[#FBF7EF] border border-[rgba(30,26,22,0.10)] flex items-center justify-center">
                             <SculptedClocheIcon size={24} />
                         </div>
-                        <h2 className="font-display text-3xl font-semibold text-ivory">
+                        <h2 className="font-display text-3xl font-semibold text-[#1E1A16]">
                             Send us a Message
                         </h2>
                     </div>
@@ -104,7 +103,7 @@ export default function ContactPage() {
                                 rows={5}
                                 value={formData.message}
                                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                className="w-full bg-obsidian-950/90 border border-[var(--border-subtle)] rounded-[var(--radius-sm)] px-4 py-3 text-ivory placeholder:text-[#665f55] focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400/40 transition resize-none"
+                                className="w-full bg-[#FBF7EF] border border-[rgba(30,26,22,0.14)] rounded-[var(--radius-sm)] px-4 py-3 text-[#1E1A16] placeholder:text-[#8E8579] focus:outline-none focus:border-[#B4521F] focus:ring-2 focus:ring-[#B4521F]/20 transition resize-none"
                                 placeholder="Tell us about your reservation date, party size, or inquiry..."
                             />
                         </div>
@@ -120,7 +119,6 @@ export default function ContactPage() {
                     </form>
                 </motion.div>
 
-                {/* Info Grid */}
                 <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
                     {CONTACT_DETAILS.map(({ Icon, label, lines }, idx) => (
                         <motion.div
@@ -128,17 +126,17 @@ export default function ContactPage() {
                             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.45, delay: idx * 0.07, ease: EASE_EXPO }}
-                            className="bg-obsidian-900 border border-[var(--border-subtle)] hover:border-[var(--border-gold)] rounded-[var(--radius-md)] p-6 sm:p-7 transition-colors shadow-[var(--shadow-card)] flex items-start gap-4"
+                            className="bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] hover:border-[rgba(180,82,31,0.3)] rounded-[var(--radius-md)] p-6 sm:p-7 transition-colors shadow-[var(--shadow-card)] flex items-start gap-4"
                         >
-                            <div className="w-12 h-12 rounded-2xl bg-obsidian-950 border border-[var(--border-gold)] flex items-center justify-center shrink-0 text-gold-400">
+                            <div className="w-12 h-12 rounded-2xl bg-[#F4EEDF] border border-[rgba(30,26,22,0.10)] flex items-center justify-center shrink-0 text-[#B4521F]">
                                 <Icon size={22} />
                             </div>
                             <div>
-                                <h3 className="font-display text-xl font-semibold text-ivory mb-1.5">
+                                <h3 className="font-display text-xl font-semibold text-[#1E1A16] mb-1.5">
                                     {label}
                                 </h3>
                                 {lines.map((line) => (
-                                    <p key={line} className="text-stone text-sm leading-relaxed">
+                                    <p key={line} className="text-[#6B6358] text-sm leading-relaxed">
                                         {line}
                                     </p>
                                 ))}

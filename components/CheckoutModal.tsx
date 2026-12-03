@@ -32,7 +32,7 @@ export default function CheckoutModal({ isOpen, onClose, onSubmit, total }: Chec
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2, ease: EASE_EXPO }}
                     data-lenis-prevent
-                    className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+                    className="fixed inset-0 bg-[#1E1A16]/55 backdrop-blur-md z-50 flex items-center justify-center p-4"
                 >
                     <motion.div
                         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.92, y: 16 }}
@@ -42,18 +42,18 @@ export default function CheckoutModal({ isOpen, onClose, onSubmit, total }: Chec
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="checkout-modal-title"
-                        className="bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-6 sm:p-10 max-w-md w-full shadow-[var(--shadow-card)] max-h-[90vh] overflow-y-auto"
+                        className="bg-[#FFFFFF] border border-[rgba(30,26,22,0.12)] rounded-[var(--radius-lg)] p-6 sm:p-10 max-w-md w-full shadow-[var(--shadow-card)] max-h-[90vh] overflow-y-auto"
                     >
                         <div className="flex items-center justify-between mb-7">
                             <div className="flex items-center gap-3.5">
-                                <div className="w-12 h-12 bg-obsidian-950 border border-[var(--border-gold)] rounded-2xl flex items-center justify-center">
+                                <div className="w-12 h-12 bg-[#FBF7EF] border border-[rgba(30,26,22,0.10)] rounded-2xl flex items-center justify-center">
                                     <SculptedClocheIcon size={26} />
                                 </div>
                                 <div>
-                                    <h2 id="checkout-modal-title" className="font-display text-2xl font-semibold text-ivory">
+                                    <h2 id="checkout-modal-title" className="font-display text-2xl font-semibold text-[#1E1A16]">
                                         Delivery Details
                                     </h2>
-                                    <p className="text-stone text-xs uppercase tracking-[0.16em]">
+                                    <p className="text-[#6B6358] text-xs uppercase tracking-[0.16em]">
                                         Complete your order
                                     </p>
                                 </div>
@@ -62,7 +62,7 @@ export default function CheckoutModal({ isOpen, onClose, onSubmit, total }: Chec
                                 type="button"
                                 onClick={onClose}
                                 aria-label="Close delivery details"
-                                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-stone hover:text-ivory hover:bg-obsidian-800 transition cursor-pointer"
+                                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#6B6358] hover:text-[#1E1A16] hover:bg-[#F4EEDF] transition cursor-pointer"
                             >
                                 <X size={20} />
                             </button>
@@ -98,16 +98,16 @@ export default function CheckoutModal({ isOpen, onClose, onSubmit, total }: Chec
                                     rows={3}
                                     value={formData.address}
                                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                                    className="w-full bg-obsidian-950/90 border border-[var(--border-subtle)] rounded-[var(--radius-sm)] px-4 py-3 text-ivory placeholder:text-[#665f55] focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400/40 transition resize-none"
+                                    className="w-full bg-[#FBF7EF] border border-[rgba(30,26,22,0.14)] rounded-[var(--radius-sm)] px-4 py-3 text-[#1E1A16] placeholder:text-[#8E8579] focus:outline-none focus:border-[#B4521F] focus:ring-2 focus:ring-[#B4521F]/20 transition resize-none"
                                     placeholder="123 Main St, Apt 4B, City"
                                 />
                             </div>
 
-                            <div className="bg-obsidian-950 border border-[var(--border-subtle)] rounded-2xl p-4 flex items-center justify-between">
-                                <span className="text-stone text-xs uppercase tracking-[0.16em] font-semibold">
+                            <div className="bg-[#F4EEDF] border border-[rgba(30,26,22,0.10)] rounded-2xl p-4 flex items-center justify-between">
+                                <span className="text-[#6B6358] text-xs uppercase tracking-[0.16em] font-semibold">
                                     Total Amount
                                 </span>
-                                <span className="font-mono text-2xl font-bold text-gold-400 tabular-nums">
+                                <span className="font-mono text-2xl font-bold text-[#B4521F] tabular-nums">
                                     Rs {total.toFixed(2)}
                                 </span>
                             </div>

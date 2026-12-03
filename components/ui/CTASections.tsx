@@ -20,7 +20,7 @@ export function HeroCTAPair() {
             </Link>
             <Link href="/contact" className="inline-block">
                 <MagneticButton variant="ghost" className="w-full sm:w-auto px-8 py-4 text-xs uppercase tracking-[0.18em] font-semibold">
-                    <Calendar size={15} className="text-gold-400" />
+                    <Calendar size={15} className="text-[#B4521F]" />
                     <span>Book a Table</span>
                 </MagneticButton>
             </Link>
@@ -29,20 +29,34 @@ export function HeroCTAPair() {
 }
 
 /**
- * CTA Treatment 2: Mid-page Architectural "Book a Table" Band
+ * CTA Treatment 2: Mid-page Architectural "Book a Table" Band (Ivory Garden + Marquee/3D Accent)
  */
 export function ArchitecturalCTABand() {
     const shouldReduceMotion = useReducedMotion();
 
     return (
-        <section className="relative py-20 sm:py-28 px-4 sm:px-6 bg-obsidian-950 overflow-hidden">
+        <section className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#FBF7EF] overflow-hidden">
             <div className="hairline-gold max-w-7xl mx-auto mb-16" />
 
-            <div className="max-w-7xl mx-auto relative rounded-[var(--radius-lg)] border border-[var(--border-gold)] bg-gradient-to-r from-obsidian-900 via-[#181613] to-sage-900/40 p-8 sm:p-14 lg:p-16 overflow-hidden">
+            <div className="max-w-7xl mx-auto relative rounded-[var(--radius-lg)] border border-[rgba(30,26,22,0.12)] bg-gradient-to-br from-[#FFFFFF] via-[#FBF7EF] to-[#E4ECE3]/65 p-8 sm:p-14 lg:p-16 shadow-[var(--shadow-card)] overflow-hidden">
                 <div
                     aria-hidden="true"
-                    className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"
+                    className="absolute -right-12 -top-12 w-72 h-72 rounded-full bg-[#F3D9CF]/65 blur-3xl pointer-events-none"
                 />
+
+                {/* Subtle Top Marquee Ribbon */}
+                <div className="mb-8 border-b border-[rgba(30,26,22,0.08)] pb-4 overflow-hidden select-none marquee-pause">
+                    <div className="flex w-max animate-marquee">
+                        {Array.from({ length: 6 }).map((_, idx) => (
+                            <span
+                                key={idx}
+                                className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#3F5A46] px-6 whitespace-nowrap"
+                            >
+                                Chef&apos;s Tasting Room ✦ Private Cellar ✦ Evening Seating ✦
+                            </span>
+                        ))}
+                    </div>
+                </div>
 
                 <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div className="lg:col-span-8">
@@ -51,16 +65,16 @@ export function ArchitecturalCTABand() {
                                 animate={shouldReduceMotion ? undefined : { rotate: [0, 5, -5, 0] }}
                                 transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                             >
-                                <SculptedClocheIcon size={32} />
+                                <SculptedClocheIcon size={34} />
                             </motion.div>
-                            <span className="text-[11px] uppercase tracking-[0.24em] text-gold-400 font-semibold">
-                                Chef&apos;s Tasting Room • Private Cellar
+                            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold">
+                                09 • Reservations
                             </span>
                         </div>
-                        <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-ivory leading-[1.03] tracking-tight mb-4">
-                            An Evening Crafted Around <span className="italic text-gold-400">Your Table.</span>
+                        <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#1E1A16] leading-[1.03] tracking-tight mb-4">
+                            An Evening Crafted Around <span className="italic text-[#B4521F]">Your Table.</span>
                         </h2>
-                        <p className="text-stone text-base sm:text-lg max-w-2xl leading-relaxed">
+                        <p className="text-[#6B6358] text-base sm:text-lg max-w-2xl leading-relaxed">
                             From intimate two-top candlelit seatings to seven-course seasonal pairings curated by Executive Chef Alexandre Dubois.
                         </p>
                     </div>
@@ -101,19 +115,19 @@ export function StickyMobileCTABar({
     const shouldReduceMotion = useReducedMotion();
 
     return (
-        <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 pt-2 bg-gradient-to-t from-obsidian-950 via-obsidian-950/95 to-transparent pointer-events-none">
+        <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 pt-2 bg-gradient-to-t from-[#FBF7EF] via-[#FBF7EF]/95 to-transparent pointer-events-none">
             <motion.div
                 initial={shouldReduceMotion ? false : { y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={SPRING_TACTILE}
-                className="pointer-events-auto flex items-center gap-2.5 bg-obsidian-900/95 backdrop-blur-xl border border-[var(--border-gold)] rounded-full p-2 shadow-[var(--shadow-card)]"
+                className="pointer-events-auto flex items-center gap-2.5 bg-[#FFFFFF]/95 backdrop-blur-xl border border-[rgba(30,26,22,0.14)] rounded-full p-2 shadow-[var(--shadow-card)]"
             >
                 <Link
                     href="/cart"
                     aria-label="Open cart"
-                    className="min-w-[48px] min-h-[44px] px-4 rounded-full bg-obsidian-950 border border-[var(--border-subtle)] flex items-center justify-center gap-2 text-ivory text-xs font-mono font-bold"
+                    className="min-w-[48px] min-h-[44px] px-4 rounded-full bg-[#F4EEDF] border border-[rgba(30,26,22,0.10)] flex items-center justify-center gap-2 text-[#1E1A16] text-xs font-mono font-bold"
                 >
-                    <ShoppingBag size={16} className="text-gold-400" />
+                    <ShoppingBag size={16} className="text-[#B4521F]" />
                     <span>{cartCount}</span>
                 </Link>
 
@@ -122,7 +136,7 @@ export function StickyMobileCTABar({
                         type="button"
                         onClick={onPrimaryClick}
                         disabled={primaryDisabled}
-                        className="flex-1 min-h-[44px] px-5 rounded-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                        className="flex-1 min-h-[44px] px-5 rounded-full bg-[#B4521F] hover:bg-[#964116] text-white font-bold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                         <span>{primaryLabel}</span>
                         <ArrowRight size={15} />
@@ -130,7 +144,7 @@ export function StickyMobileCTABar({
                 ) : (
                     <Link
                         href="/cart"
-                        className="flex-1 min-h-[44px] px-5 rounded-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2"
+                        className="flex-1 min-h-[44px] px-5 rounded-full bg-[#B4521F] hover:bg-[#964116] text-white font-bold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2"
                     >
                         <span>{primaryLabel}</span>
                         <ArrowRight size={15} />

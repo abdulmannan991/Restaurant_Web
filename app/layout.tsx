@@ -40,7 +40,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${fraunces.variable} ${plusJakartaSans.variable} ${geistMono.variable}`}
     >
-      <body className="antialiased min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans selection:bg-[var(--gold-500)] selection:text-[#0b0a09]">
+      <body className="antialiased min-h-screen bg-[#FBF7EF] text-[#1E1A16] font-sans selection:bg-[#B4521F] selection:text-white">
         <ThemeMotionShell>
           <AppProvider>
             <MenuProvider>

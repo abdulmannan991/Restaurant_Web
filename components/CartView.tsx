@@ -13,14 +13,14 @@ import { MagneticButton, RollingNumber, EASE_EXPO, SPRING_TACTILE } from '@/comp
 import { SculptedSealCheckIcon } from '@/components/ui/SculptedIcons';
 
 const CONFETTI_OFFSETS = [
-    { x: -110, y: -70, color: '#E5B85B' },
-    { x: 115, y: -65, color: '#6F8B74' },
-    { x: -85, y: 65, color: '#F0CF85' },
-    { x: 90, y: 72, color: '#E5B85B' },
-    { x: 0, y: -110, color: '#A4BBA7' },
-    { x: -135, y: 5, color: '#D49B38' },
-    { x: 135, y: 12, color: '#A4BBA7' },
-    { x: 45, y: -95, color: '#F0CF85' },
+    { x: -110, y: -70, color: '#B4521F' },
+    { x: 115, y: -65, color: '#3F5A46' },
+    { x: -85, y: 65, color: '#D9A441' },
+    { x: 90, y: 72, color: '#B4521F' },
+    { x: 0, y: -110, color: '#6F8B74' },
+    { x: -135, y: 5, color: '#D9A441' },
+    { x: 135, y: 12, color: '#3F5A46' },
+    { x: 45, y: -95, color: '#F3D9CF' },
 ];
 
 export default function CartView() {
@@ -75,9 +75,8 @@ export default function CartView() {
                     initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={SPRING_TACTILE}
-                    className="relative w-full bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-10 sm:p-16 text-center shadow-[var(--shadow-card)] overflow-hidden"
+                    className="relative w-full bg-[#FFFFFF] border border-[rgba(30,26,22,0.12)] rounded-[var(--radius-lg)] p-10 sm:p-16 text-center shadow-[var(--shadow-card)] overflow-hidden"
                 >
-                    {/* Celebratory Presentational Burst */}
                     <div className="relative w-24 h-24 mx-auto mb-8 flex items-center justify-center">
                         {!shouldReduceMotion && (
                             <>
@@ -86,7 +85,7 @@ export default function CartView() {
                                     initial={{ scale: 0.7, opacity: 0.8 }}
                                     animate={{ scale: 1.9, opacity: 0 }}
                                     transition={{ duration: 1.1, ease: EASE_EXPO }}
-                                    className="absolute inset-0 rounded-full border-2 border-gold-400"
+                                    className="absolute inset-0 rounded-full border-2 border-[#3F5A46]"
                                 />
                                 {CONFETTI_OFFSETS.map((dot, idx) => (
                                     <motion.span
@@ -110,27 +109,27 @@ export default function CartView() {
                         </motion.div>
                     </div>
 
-                    <span className="text-[11px] uppercase tracking-[0.24em] text-gold-400 font-semibold block mb-2">
+                    <span className="text-[11px] uppercase tracking-[0.24em] text-[#3F5A46] font-semibold block mb-2">
                         Kitchen Notified
                     </span>
-                    <h1 className="font-display text-4xl sm:text-5xl font-semibold text-ivory mb-4">
+                    <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#1E1A16] mb-4">
                         Order Confirmed
                     </h1>
 
                     {serviceType === 'Dine-in' && tableNumber && (
-                        <p className="text-stone text-lg mb-8">
-                            Your order will be served at <span className="text-gold-400 font-mono font-bold">Table #{tableNumber}</span> soon.
+                        <p className="text-[#6B6358] text-lg mb-8">
+                            Your order will be served at <span className="text-[#B4521F] font-mono font-bold">Table #{tableNumber}</span> soon.
                         </p>
                     )}
 
                     {serviceType === 'Online Delivery' && (
-                        <p className="text-stone text-lg mb-8">
+                        <p className="text-[#6B6358] text-lg mb-8">
                             You will receive your order soon! We&apos;ll notify you when it&apos;s on the way.
                         </p>
                     )}
 
                     {serviceType === 'Takeaway' && (
-                        <p className="text-stone text-lg mb-8">
+                        <p className="text-[#6B6358] text-lg mb-8">
                             Your order is being prepared. Please collect it from the counter soon.
                         </p>
                     )}
@@ -155,29 +154,29 @@ export default function CartView() {
     return (
         <>
             <div className="pt-28 sm:pt-36 pb-24 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen">
-                <div className="mb-10 pb-6 border-b border-[var(--border-subtle)] flex items-end justify-between gap-4">
+                <div className="mb-10 pb-6 border-b border-[rgba(30,26,22,0.10)] flex items-end justify-between gap-4">
                     <div>
-                        <span className="text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold block mb-2">
+                        <span className="text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold block mb-2">
                             Table Selection
                         </span>
-                        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-ivory tracking-tight">
-                            Your <span className="italic text-gold-400">Selection</span>
+                        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#1E1A16] tracking-tight">
+                            Your <span className="italic text-[#B4521F]">Selection</span>
                         </h1>
                     </div>
                     {cart.length > 0 && (
-                        <span className="font-mono text-xs uppercase tracking-[0.16em] text-stone">
+                        <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#6B6358]">
                             {cart.length} {cart.length === 1 ? 'Course' : 'Courses'}
                         </span>
                     )}
                 </div>
 
                 {cart.length === 0 ? (
-                    <div className="bg-obsidian-900 border border-[var(--border-subtle)] rounded-[var(--radius-lg)] p-12 sm:p-20 text-center shadow-[var(--shadow-card)]">
-                        <div className="w-20 h-20 bg-obsidian-800 border border-[var(--border-gold)] rounded-full flex items-center justify-center mx-auto mb-6 text-gold-400">
+                    <div className="bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] rounded-[var(--radius-lg)] p-12 sm:p-20 text-center shadow-[var(--shadow-card)]">
+                        <div className="w-20 h-20 bg-[#F4EEDF] border border-[rgba(30,26,22,0.10)] rounded-full flex items-center justify-center mx-auto mb-6 text-[#B4521F]">
                             <ShoppingBag size={30} />
                         </div>
-                        <h2 className="font-display text-3xl font-semibold text-ivory mb-3">Your bag is empty</h2>
-                        <p className="text-stone mb-8 max-w-md mx-auto">
+                        <h2 className="font-display text-3xl font-semibold text-[#1E1A16] mb-3">Your bag is empty</h2>
+                        <p className="text-[#6B6358] mb-8 max-w-md mx-auto">
                             Looks like you haven&apos;t made your choice yet. Explore our seasonal tasting menu.
                         </p>
                         <Link href="/menu">
@@ -203,7 +202,7 @@ export default function CartView() {
                                             animate={{ opacity: 1, y: 0 }}
                                             exit={shouldReduceMotion ? undefined : { opacity: 0, x: -30, scale: 0.96 }}
                                             transition={{ duration: 0.3, ease: EASE_EXPO }}
-                                            className="bg-obsidian-900 border border-[var(--border-subtle)] hover:border-[var(--border-gold)] rounded-[var(--radius-md)] p-5 sm:p-6 flex gap-5 transition-colors"
+                                            className="bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] hover:border-[rgba(180,82,31,0.3)] rounded-[var(--radius-md)] p-5 sm:p-6 flex gap-4 sm:gap-5 shadow-[var(--shadow-card)] transition-colors"
                                         >
                                             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 relative editorial-photo">
                                                 <Image
@@ -215,26 +214,26 @@ export default function CartView() {
                                                     className="object-cover"
                                                 />
                                                 {item.discount ? (
-                                                    <div className="absolute top-1.5 right-1.5 z-10 bg-[#b83b35] text-ivory px-2 py-0.5 rounded-full font-mono text-[10px] font-bold">
+                                                    <div className="absolute top-1.5 right-1.5 z-10 bg-[#B4521F] text-white px-2 py-0.5 rounded-full font-mono text-[10px] font-bold">
                                                         -{item.discount}%
                                                     </div>
                                                 ) : null}
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex justify-between items-start gap-3 mb-1.5">
-                                                    <h3 className="font-display text-xl font-semibold text-ivory truncate">
+                                                    <h3 className="font-display text-xl font-semibold text-[#1E1A16] truncate">
                                                         {item.name}
                                                     </h3>
                                                     <button
                                                         type="button"
                                                         onClick={() => removeFromCart(i)}
                                                         aria-label={`Remove ${item.name} from bag`}
-                                                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-stone hover:text-[#e87972] hover:bg-obsidian-800 transition cursor-pointer"
+                                                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[#6B6358] hover:text-[#B8332A] hover:bg-[#F3D9CF]/60 transition cursor-pointer"
                                                     >
                                                         <X size={18} />
                                                     </button>
                                                 </div>
-                                                <div className="text-xs font-semibold text-gold-400 mb-3 flex flex-wrap items-center gap-2 uppercase tracking-wider">
+                                                <div className="text-xs font-semibold text-[#3F5A46] mb-3 flex flex-wrap items-center gap-2 uppercase tracking-wider">
                                                     {item.serviceType === 'Dine-in' ? (
                                                         <Utensils size={13} />
                                                     ) : item.serviceType === 'Online Delivery' ? (
@@ -244,20 +243,20 @@ export default function CartView() {
                                                     )}
                                                     <span>{item.serviceType}</span>
                                                     {item.tableNumber && (
-                                                        <span className="text-stone font-mono">• Table #{item.tableNumber}</span>
+                                                        <span className="text-[#6B6358] font-mono">• Table #{item.tableNumber}</span>
                                                     )}
                                                 </div>
-                                                <div className="flex justify-between items-center pt-2 border-t border-[var(--border-subtle)]">
-                                                    <div className="font-mono text-xs text-stone">
-                                                        QTY: <span className="text-ivory font-bold">{item.quantity}</span>
+                                                <div className="flex justify-between items-center pt-2 border-t border-[rgba(30,26,22,0.08)]">
+                                                    <div className="font-mono text-xs text-[#6B6358]">
+                                                        QTY: <span className="text-[#1E1A16] font-bold">{item.quantity}</span>
                                                     </div>
                                                     <div className="flex items-baseline gap-2.5">
                                                         {item.discount ? (
-                                                            <span className="font-mono text-xs text-stone line-through tabular-nums">
+                                                            <span className="font-mono text-xs text-[#6B6358] line-through tabular-nums">
                                                                 Rs {(item.price * item.quantity).toFixed(2)}
                                                             </span>
                                                         ) : null}
-                                                        <div className="font-mono text-lg sm:text-xl font-bold text-ivory tabular-nums">
+                                                        <div className="font-mono text-lg sm:text-xl font-bold text-[#1E1A16] tabular-nums">
                                                             Rs {(finalPrice * item.quantity).toFixed(2)}
                                                         </div>
                                                     </div>
@@ -269,48 +268,47 @@ export default function CartView() {
                             </AnimatePresence>
                         </div>
 
-                        {/* Order Summary (Collapsible on mobile, sticky on desktop) */}
                         <div className="lg:col-span-5 xl:col-span-4">
-                            <div className="bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-6 sm:p-8 lg:sticky lg:top-28 shadow-[var(--shadow-card)]">
+                            <div className="bg-[#FFFFFF] border border-[rgba(30,26,22,0.12)] rounded-[var(--radius-lg)] p-6 sm:p-8 lg:sticky lg:top-28 shadow-[var(--shadow-card)]">
                                 <button
                                     type="button"
                                     onClick={() => setMobileSummaryOpen((o) => !o)}
-                                    className="w-full lg:pointer-events-none flex items-center justify-between text-left pb-4 border-b border-[var(--border-subtle)] mb-6 cursor-pointer lg:cursor-default"
+                                    className="w-full lg:pointer-events-none flex items-center justify-between text-left pb-4 border-b border-[rgba(30,26,22,0.08)] mb-6 cursor-pointer lg:cursor-default"
                                 >
-                                    <h2 className="font-display text-2xl font-semibold text-ivory">
+                                    <h2 className="font-display text-2xl font-semibold text-[#1E1A16]">
                                         Order Summary
                                     </h2>
                                     <ChevronDown
                                         size={18}
-                                        className={`lg:hidden text-gold-400 transition-transform ${
+                                        className={`lg:hidden text-[#B4521F] transition-transform ${
                                             mobileSummaryOpen ? 'rotate-180' : ''
                                         }`}
                                     />
                                 </button>
 
                                 <div className={`${mobileSummaryOpen ? 'block' : 'hidden'} lg:block space-y-4 mb-6`}>
-                                    <div className="flex justify-between text-stone text-sm">
+                                    <div className="flex justify-between text-[#6B6358] text-sm">
                                         <span>Subtotal</span>
-                                        <span className="text-ivory font-mono font-medium tabular-nums">
+                                        <span className="text-[#1E1A16] font-mono font-medium tabular-nums">
                                             Rs {subtotal.toFixed(2)}
                                         </span>
                                     </div>
-                                    <div className="flex justify-between text-stone text-sm">
+                                    <div className="flex justify-between text-[#6B6358] text-sm">
                                         <span>Service Tax (10%)</span>
-                                        <span className="text-ivory font-mono font-medium tabular-nums">
+                                        <span className="text-[#1E1A16] font-mono font-medium tabular-nums">
                                             Rs {tax.toFixed(2)}
                                         </span>
                                     </div>
-                                    <div className="flex justify-between items-baseline text-ivory pt-4 border-t border-[var(--border-subtle)]">
+                                    <div className="flex justify-between items-baseline text-[#1E1A16] pt-4 border-t border-[rgba(30,26,22,0.08)]">
                                         <span className="text-base font-semibold">Total</span>
-                                        <RollingNumber value={total} className="text-2xl font-bold text-gold-400" />
+                                        <RollingNumber value={total} className="text-2xl font-bold text-[#B4521F]" />
                                     </div>
                                 </div>
 
                                 {!user && (
-                                    <p className="text-xs text-stone mb-4 text-center">
+                                    <p className="text-xs text-[#6B6358] mb-4 text-center">
                                         Please{' '}
-                                        <Link href="/auth/login" className="text-gold-400 font-bold underline">
+                                        <Link href="/auth/login" className="text-[#B4521F] font-bold underline">
                                             Login
                                         </Link>{' '}
                                         to complete your order.
@@ -322,8 +320,8 @@ export default function CartView() {
                                     onClick={handlePlaceOrder}
                                     disabled={!user}
                                     className={`w-full min-h-[52px] py-4 rounded-full font-bold text-xs uppercase tracking-[0.18em] transition flex items-center justify-center gap-2.5 ${user
-                                        ? 'bg-gold-500 hover:bg-gold-400 text-obsidian-950 shadow-[var(--shadow-glow)] cursor-pointer'
-                                        : 'bg-obsidian-800 text-stone cursor-not-allowed opacity-60'
+                                        ? 'bg-[#B4521F] hover:bg-[#964116] text-white shadow-[var(--shadow-cta)] cursor-pointer'
+                                        : 'bg-[#F4EEDF] text-[#6B6358] cursor-not-allowed opacity-70'
                                         }`}
                                 >
                                     <CheckCircle size={18} />

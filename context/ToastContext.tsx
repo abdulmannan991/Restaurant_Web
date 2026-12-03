@@ -50,33 +50,33 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                             exit={{ opacity: 0, x: 40, scale: 0.94 }}
                             transition={{ type: 'spring', stiffness: 420, damping: 22 }}
                             role="status"
-                            className={`pointer-events-auto bg-obsidian-900/95 backdrop-blur-md border rounded-2xl p-4 shadow-[var(--shadow-card)] flex items-center gap-3.5 sm:min-w-[320px] max-w-md ${
+                            className={`pointer-events-auto bg-[#FFFFFF]/95 backdrop-blur-md border rounded-2xl p-4 shadow-[var(--shadow-card)] flex items-center gap-3.5 sm:min-w-[320px] max-w-md ${
                                 toast.type === 'error'
-                                    ? 'border-[#d95b54]/50'
+                                    ? 'border-[#B8332A]/40'
                                     : toast.type === 'info'
-                                    ? 'border-sage-500/50'
-                                    : 'border-[var(--border-gold)]'
+                                    ? 'border-[#3F5A46]/40'
+                                    : 'border-[rgba(30,26,22,0.12)]'
                             }`}
                         >
                             <div className="shrink-0 flex items-center justify-center">
                                 {toast.type === 'error' ? (
-                                    <div className="w-9 h-9 rounded-xl bg-[#d95b54]/15 border border-[#d95b54]/30 flex items-center justify-center text-[#d95b54]">
+                                    <div className="w-9 h-9 rounded-xl bg-[#F3D9CF] border border-[#B8332A]/30 flex items-center justify-center text-[#B8332A]">
                                         <AlertCircle size={18} />
                                     </div>
                                 ) : toast.type === 'info' ? (
-                                    <div className="w-9 h-9 rounded-xl bg-sage-900 border border-sage-500/40 flex items-center justify-center text-sage-300">
+                                    <div className="w-9 h-9 rounded-xl bg-[#E4ECE3] border border-[#3F5A46]/30 flex items-center justify-center text-[#3F5A46]">
                                         <Info size={18} />
                                     </div>
                                 ) : (
                                     <SculptedSealCheckIcon size={34} />
                                 )}
                             </div>
-                            <p className="text-ivory text-sm font-medium flex-1 leading-snug">{toast.message}</p>
+                            <p className="text-[#1E1A16] text-sm font-medium flex-1 leading-snug">{toast.message}</p>
                             <button
                                 type="button"
                                 onClick={() => removeToast(toast.id)}
                                 aria-label="Dismiss notification"
-                                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-stone hover:text-ivory hover:bg-obsidian-800 transition cursor-pointer"
+                                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-[#6B6358] hover:text-[#1E1A16] hover:bg-[#F4EEDF] transition cursor-pointer"
                             >
                                 <X size={16} />
                             </button>

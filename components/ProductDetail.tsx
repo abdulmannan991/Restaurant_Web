@@ -58,18 +58,17 @@ export default function ProductDetail({ product }: ProductDetailProps) {
         <div className="pt-28 sm:pt-36 pb-28 md:pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
             <Link
                 href="/menu"
-                className="inline-flex items-center gap-2 min-h-[44px] text-xs uppercase tracking-[0.18em] text-stone hover:text-gold-400 transition-colors mb-8 font-semibold"
+                className="inline-flex items-center gap-2 min-h-[44px] text-xs uppercase tracking-[0.18em] text-[#6B6358] hover:text-[#B4521F] transition-colors mb-8 font-semibold"
             >
                 <ArrowLeft size={16} /> Back to Menu
             </Link>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-                {/* Left: Large Dish Photography with Depth & Zoom */}
                 <motion.div
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: EASE_EXPO }}
-                    className="lg:col-span-6 relative rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border-gold)] shadow-[var(--shadow-card)] aspect-[4/5] editorial-photo group"
+                    className="lg:col-span-6 relative rounded-[var(--radius-lg)] overflow-hidden border border-[rgba(30,26,22,0.12)] shadow-[var(--shadow-card)] aspect-[4/5] editorial-photo group"
                 >
                     <Image
                         src={product.image}
@@ -84,14 +83,13 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                         <motion.div
                             animate={shouldReduceMotion ? undefined : { rotate: [-2, 2, -2] }}
                             transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-                            className="absolute top-6 right-6 z-10 bg-[#b83b35] border border-[#f29b96]/30 text-ivory px-4 py-2 rounded-full font-mono text-sm font-bold shadow-xl"
+                            className="absolute top-6 right-6 z-10 bg-[#B4521F] text-white px-4 py-2 rounded-full font-mono text-sm font-bold shadow-lg"
                         >
                             -{product.discount}% OFF
                         </motion.div>
                     ) : null}
                 </motion.div>
 
-                {/* Right: Culinary Narrative & Interactive Controls */}
                 <motion.div
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -99,63 +97,61 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                     className="lg:col-span-6 flex flex-col"
                 >
                     <div className="mb-8">
-                        <span className="inline-block px-3.5 py-1 rounded-full bg-sage-900 border border-sage-500/40 text-sage-300 text-[11px] font-bold uppercase tracking-[0.2em] mb-4">
+                        <span className="inline-block px-3.5 py-1 rounded-full bg-[#E4ECE3] text-[#3F5A46] text-[11px] font-bold uppercase tracking-[0.2em] mb-4">
                             {product.category}
                         </span>
-                        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-ivory mb-5 leading-[1.02] tracking-tight">
+                        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#1E1A16] mb-5 leading-[1.02] tracking-tight">
                             {product.name}
                         </h1>
 
-                        <div className="flex flex-wrap items-center gap-5 mb-6 text-stone text-sm">
-                            <div className="flex items-center gap-1 text-gold-400">
+                        <div className="flex flex-wrap items-center gap-5 mb-6 text-[#6B6358] text-sm">
+                            <div className="flex items-center gap-1 text-[#D9A441]">
                                 {[1, 2, 3, 4, 5].map(i => (
                                     <Star key={i} size={15} fill={i <= Math.round(product.rating || 4.8) ? 'currentColor' : 'none'} />
                                 ))}
-                                <span className="ml-2 font-mono font-semibold text-ivory">
+                                <span className="ml-2 font-mono font-semibold text-[#1E1A16]">
                                     {product.rating || 4.9}
                                 </span>
-                                <span className="text-stone text-xs ml-1">(120+ reviews)</span>
+                                <span className="text-[#6B6358] text-xs ml-1">(120+ reviews)</span>
                             </div>
-                            <div className="flex items-center gap-2 border-l border-[var(--border-subtle)] pl-5 font-mono text-xs uppercase tracking-wider">
-                                <Clock size={15} className="text-gold-400" />
+                            <div className="flex items-center gap-2 border-l border-[rgba(30,26,22,0.12)] pl-5 font-mono text-xs uppercase tracking-wider">
+                                <Clock size={15} className="text-[#B4521F]" />
                                 <span>20–30 min</span>
                             </div>
                         </div>
 
-                        <p className="text-stone text-base sm:text-lg leading-relaxed">
+                        <p className="text-[#6B6358] text-base sm:text-lg leading-relaxed">
                             {product.description} Our ingredients are ethically sourced and delivered fresh every morning. Experience perfection in every bite.
                         </p>
                     </div>
 
-                    {/* Configuration Panel */}
-                    <div className="bg-obsidian-900 border border-[var(--border-subtle)] rounded-[var(--radius-lg)] p-6 sm:p-8 space-y-7 mb-8 shadow-[var(--shadow-card)]">
-                        <div className="flex items-center justify-between pb-5 border-b border-[var(--border-subtle)]">
-                            <span className="text-[11px] uppercase tracking-[0.18em] text-stone font-semibold">
+                    <div className="bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] rounded-[var(--radius-lg)] p-6 sm:p-8 space-y-7 mb-8 shadow-[var(--shadow-card)]">
+                        <div className="flex items-center justify-between pb-5 border-b border-[rgba(30,26,22,0.08)]">
+                            <span className="text-[11px] uppercase tracking-[0.18em] text-[#6B6358] font-semibold">
                                 Price Per Unit
                             </span>
                             {product.discount ? (
                                 <div className="flex items-baseline gap-3">
-                                    <span className="font-mono text-2xl sm:text-3xl font-bold text-gold-400 tabular-nums">
+                                    <span className="font-mono text-2xl sm:text-3xl font-bold text-[#B4521F] tabular-nums">
                                         Rs {finalPrice.toFixed(2)}
                                     </span>
-                                    <span className="font-mono text-base text-stone line-through tabular-nums">
+                                    <span className="font-mono text-base text-[#6B6358] line-through tabular-nums">
                                         Rs {product.price.toFixed(2)}
                                     </span>
                                 </div>
                             ) : (
-                                <span className="font-mono text-2xl sm:text-3xl font-bold text-ivory tabular-nums">
+                                <span className="font-mono text-2xl sm:text-3xl font-bold text-[#1E1A16] tabular-nums">
                                     Rs {product.price.toFixed(2)}
                                 </span>
                             )}
                         </div>
 
-                        {/* Segmented Control with Sliding Highlight */}
                         <div>
                             <EditorialLabel>Dining Option</EditorialLabel>
                             <div
                                 role="radiogroup"
                                 aria-label="Dining Option"
-                                className="grid grid-cols-3 gap-1.5 bg-obsidian-950 border border-[var(--border-subtle)] rounded-2xl p-1.5"
+                                className="grid grid-cols-3 gap-1.5 bg-[#F4EEDF] border border-[rgba(30,26,22,0.10)] rounded-2xl p-1.5"
                             >
                                 {DINING_OPTIONS.map(({ value, label, Icon }) => {
                                     const active = serviceType === value;
@@ -167,14 +163,14 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                                             aria-checked={active}
                                             onClick={() => setServiceType(value)}
                                             className={`relative min-h-[44px] px-2 sm:px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                                                active ? 'text-obsidian-950' : 'text-stone hover:text-ivory'
+                                                active ? 'text-white' : 'text-[#6B6358] hover:text-[#1E1A16]'
                                             }`}
                                         >
                                             {active && (
                                                 <motion.span
                                                     layoutId="dining-option-pill"
                                                     transition={SPRING_TACTILE}
-                                                    className="absolute inset-0 rounded-xl bg-gold-400 shadow-[var(--shadow-glow)]"
+                                                    className="absolute inset-0 rounded-xl bg-[#B4521F] shadow-[var(--shadow-cta)]"
                                                 />
                                             )}
                                             <Icon size={14} className="relative z-10 shrink-0" />
@@ -185,7 +181,6 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                             </div>
                         </div>
 
-                        {/* Conditional Table Number */}
                         <AnimatePresence initial={false}>
                             {serviceType === 'Dine-in' && (
                                 <motion.div
@@ -207,20 +202,19 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                             )}
                         </AnimatePresence>
 
-                        {/* Quantity +/- (Squash & Stretch) + Rolling Subtotal */}
                         <div className="flex items-center justify-between gap-4 pt-2">
-                            <div className="flex items-center bg-obsidian-950 border border-[var(--border-subtle)] rounded-2xl p-1.5">
+                            <div className="flex items-center bg-[#F4EEDF] border border-[rgba(30,26,22,0.10)] rounded-2xl p-1.5">
                                 <motion.button
                                     type="button"
                                     aria-label="Decrease quantity"
                                     whileTap={shouldReduceMotion ? undefined : { scaleX: 1.12, scaleY: 0.85 }}
                                     transition={SPRING_TACTILE}
                                     onClick={() => setQty(Math.max(1, qty - 1))}
-                                    className="w-11 h-11 flex items-center justify-center rounded-xl text-stone hover:text-ivory hover:bg-obsidian-800 transition cursor-pointer"
+                                    className="w-11 h-11 flex items-center justify-center rounded-xl text-[#6B6358] hover:text-[#1E1A16] hover:bg-white transition cursor-pointer"
                                 >
                                     <Minus size={17} />
                                 </motion.button>
-                                <span className="w-12 text-center font-mono font-bold text-xl text-ivory tabular-nums">
+                                <span className="w-12 text-center font-mono font-bold text-xl text-[#1E1A16] tabular-nums">
                                     {qty}
                                 </span>
                                 <motion.button
@@ -229,25 +223,24 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                                     whileTap={shouldReduceMotion ? undefined : { scaleX: 1.12, scaleY: 0.85 }}
                                     transition={SPRING_TACTILE}
                                     onClick={() => setQty(qty + 1)}
-                                    className="w-11 h-11 flex items-center justify-center rounded-xl text-stone hover:text-ivory hover:bg-obsidian-800 transition cursor-pointer"
+                                    className="w-11 h-11 flex items-center justify-center rounded-xl text-[#6B6358] hover:text-[#1E1A16] hover:bg-white transition cursor-pointer"
                                 >
                                     <Plus size={17} />
                                 </motion.button>
                             </div>
 
                             <div className="text-right">
-                                <span className="text-[11px] text-stone font-semibold uppercase tracking-[0.16em] block mb-1">
+                                <span className="text-[11px] text-[#6B6358] font-semibold uppercase tracking-[0.16em] block mb-1">
                                     Subtotal
                                 </span>
                                 <RollingNumber
                                     value={finalPrice * qty}
-                                    className="text-2xl sm:text-3xl font-bold text-gold-400"
+                                    className="text-2xl sm:text-3xl font-bold text-[#B4521F]"
                                 />
                             </div>
                         </div>
                     </div>
 
-                    {/* Desktop Add to Cart with Fly-to-Cart Arc Feedback */}
                     <div className="relative">
                         <MagneticButton
                             onClick={handleAddToCart}
@@ -270,7 +263,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                                         y: [0, -180, -340],
                                     }}
                                     transition={{ duration: 0.68, ease: EASE_EXPO }}
-                                    className="pointer-events-none fixed bottom-28 right-1/3 z-[105] w-7 h-7 rounded-full bg-gold-400 shadow-[var(--shadow-glow)] border border-ivory/60"
+                                    className="pointer-events-none fixed bottom-28 right-1/3 z-[105] w-7 h-7 rounded-full bg-[#B4521F] shadow-[var(--shadow-cta)] border border-white/80"
                                 />
                             )}
                         </AnimatePresence>

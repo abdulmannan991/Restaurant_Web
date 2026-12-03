@@ -56,10 +56,11 @@ export default function ProductCard({ item, index = 0 }: ProductCardProps) {
             >
                 <Link
                     href={`/product/${item.id}`}
+                    data-cursor="view"
                     onMouseEnter={() => setHovered(true)}
                     onMouseMove={handleMouseMove}
                     onMouseLeave={handleMouseLeave}
-                    className="group flex flex-col h-full bg-obsidian-900 rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border-subtle)] hover:border-[var(--border-gold)] shadow-[var(--shadow-card)] transition-colors duration-300"
+                    className="group flex flex-col h-full bg-[#FFFFFF] rounded-[var(--radius-lg)] overflow-hidden border border-[rgba(30,26,22,0.10)] hover:border-[rgba(180,82,31,0.38)] shadow-[var(--shadow-card)] transition-colors duration-300"
                 >
                     <div className="relative h-60 sm:h-64 overflow-hidden editorial-photo">
                         <Image
@@ -70,20 +71,19 @@ export default function ProductCard({ item, index = 0 }: ProductCardProps) {
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-108"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-transparent to-obsidian-950/35 pointer-events-none" />
 
                         {/* Rating Badge */}
-                        <div className="absolute top-4 right-4 z-10 bg-obsidian-950/80 backdrop-blur-md border border-[var(--border-gold)] px-3 py-1.5 rounded-full flex items-center gap-1.5 text-gold-400 font-mono text-xs font-semibold">
-                            <Star size={12} fill="currentColor" />
+                        <div className="absolute top-4 right-4 z-10 bg-[#FFFFFF]/90 backdrop-blur-md border border-[rgba(30,26,22,0.10)] px-3 py-1.5 rounded-full flex items-center gap-1.5 text-[#1E1A16] font-mono text-xs font-semibold shadow-sm">
+                            <Star size={12} fill="#D9A441" className="text-[#D9A441]" />
                             <span>{item.rating}</span>
                         </div>
 
-                        {/* Discount Badge with Subtle Arc Wobble */}
+                        {/* Discount Badge */}
                         {item.discount ? (
                             <motion.div
                                 animate={shouldReduceMotion ? undefined : { rotate: [-2, 2, -2] }}
                                 transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-                                className="absolute top-4 left-4 z-10 bg-[#b83b35] border border-[#f29b96]/30 text-ivory px-3 py-1 rounded-full font-mono text-xs font-bold shadow-lg"
+                                className="absolute top-4 left-4 z-10 bg-[#B4521F] text-white px-3 py-1 rounded-full font-mono text-xs font-bold shadow-md"
                             >
                                 -{item.discount}% OFF
                             </motion.div>
@@ -92,39 +92,38 @@ export default function ProductCard({ item, index = 0 }: ProductCardProps) {
 
                     <div className="p-6 flex flex-col flex-1">
                         <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="text-[10px] font-bold text-sage-300 uppercase tracking-[0.2em]">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#E4ECE3] text-[#3F5A46] text-[10px] font-bold uppercase tracking-[0.16em]">
                                 {item.category}
                             </span>
-                            <span className="font-mono text-[10px] text-stone">
+                            <span className="font-mono text-[10px] text-[#6B6358]">
                                 #{String(item.id).padStart(2, '0')}
                             </span>
                         </div>
 
-                        <h3 className="font-display text-2xl font-semibold text-ivory mb-2 leading-snug group-hover:text-gold-300 transition-colors">
+                        <h3 className="font-display text-2xl font-semibold text-[#1E1A16] mb-2 leading-snug group-hover:text-[#B4521F] transition-colors">
                             {item.name}
                         </h3>
 
-                        <p className="text-stone text-sm line-clamp-2 mb-6 leading-relaxed">
+                        <p className="text-[#6B6358] text-sm line-clamp-2 mb-6 leading-relaxed">
                             {item.description}
                         </p>
 
-                        <div className="flex items-center justify-between mt-auto pt-4 border-t border-[var(--border-subtle)]">
+                        <div className="flex items-center justify-between mt-auto pt-4 border-t border-[rgba(30,26,22,0.08)]">
                             {item.discount ? (
                                 <div className="flex flex-col">
-                                    <span className="font-mono text-xl font-bold text-gold-400 tabular-nums">
+                                    <span className="font-mono text-xl font-bold text-[#B4521F] tabular-nums">
                                         Rs {discountedPrice.toFixed(2)}
                                     </span>
-                                    <span className="font-mono text-xs text-stone line-through tabular-nums">
+                                    <span className="font-mono text-xs text-[#6B6358] line-through tabular-nums">
                                         Rs {item.price.toFixed(2)}
                                     </span>
                                 </div>
                             ) : (
-                                <span className="font-mono text-xl font-bold text-ivory tabular-nums">
+                                <span className="font-mono text-xl font-bold text-[#1E1A16] tabular-nums">
                                     Rs {item.price.toFixed(2)}
                                 </span>
                             )}
 
-                            {/* Anticipation wind-up before rotating + icon */}
                             <motion.div
                                 animate={
                                     shouldReduceMotion
@@ -133,12 +132,8 @@ export default function ProductCard({ item, index = 0 }: ProductCardProps) {
                                         ? { rotate: 90, scale: 1.08 }
                                         : { rotate: 0, scale: 1 }
                                 }
-                                transition={{
-                                    type: 'spring',
-                                    stiffness: 380,
-                                    damping: 18,
-                                }}
-                                className="w-11 h-11 rounded-full bg-gold-500 group-hover:bg-gold-400 text-obsidian-950 flex items-center justify-center shadow-[var(--shadow-glow)] transition-colors"
+                                transition={{ type: 'spring', stiffness: 380, damping: 18 }}
+                                className="w-11 h-11 rounded-full bg-[#B4521F] group-hover:bg-[#964116] text-white flex items-center justify-center shadow-[var(--shadow-cta)] transition-colors"
                             >
                                 <Plus size={19} strokeWidth={2.5} />
                             </motion.div>

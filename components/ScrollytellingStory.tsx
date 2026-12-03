@@ -7,7 +7,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
-import { SculptedSageLeafIcon, SculptedFlameIcon, SculptedSparkleIcon, SculptedPlateIcon } from '@/components/ui/SculptedIcons';
+import {
+    SculptedSageLeafIcon,
+    SculptedFlameIcon,
+    SculptedSparkleIcon,
+    SculptedPlateIcon,
+} from '@/components/ui/SculptedIcons';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,9 +40,9 @@ const CHAPTERS = [
     {
         num: '03',
         tag: 'Ambiance',
-        title: 'Smoked Obsidian & Candlelight',
+        title: 'Warm Garden & Candlelight',
         subtitle: 'Architecture tuned for unhurried conversation.',
-        body: 'Warm acoustic timber, brushed brass, and low amber light frame every course without distraction—staging the plate as the centerpiece.',
+        body: 'Warm acoustic timber, brushed champagne brass, and low amber light frame every course without distraction—staging the plate as the centerpiece.',
         img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200',
         Icon: SculptedSparkleIcon,
         accent: 'Intimate Dining Room',
@@ -54,10 +59,18 @@ const CHAPTERS = [
     },
 ];
 
-export default function ScrollytellingStory() {
+/**
+ * Dark Feature Section #1: Deep Sage (#1E2B22) Pinned Scrollytelling
+ */
+export default function ScrollytellingStory({
+    onProgressChange,
+}: {
+    onProgressChange?: (p: number) => void;
+}) {
     const shouldReduceMotion = useReducedMotion();
     const containerRef = useRef<HTMLDivElement>(null);
     const [activeIndex, setActiveIndex] = useState(0);
+    const [progress, setProgress] = useState(0);
 
     useEffect(() => {
         if (shouldReduceMotion || typeof window === 'undefined') return;
@@ -73,6 +86,8 @@ export default function ScrollytellingStory() {
                 pin: true,
                 scrub: 0.4,
                 onUpdate: (self) => {
+                    setProgress(self.progress);
+                    onProgressChange?.(self.progress);
                     const idx = Math.min(
                         CHAPTERS.length - 1,
                         Math.floor(self.progress * CHAPTERS.length)
@@ -87,34 +102,40 @@ export default function ScrollytellingStory() {
         });
 
         return () => mm.revert();
-    }, [shouldReduceMotion]);
+    }, [shouldReduceMotion, onProgressChange]);
 
     const current = CHAPTERS[activeIndex];
 
     return (
         <section
             aria-label="Our Culinary Story"
-            className="relative bg-obsidian-950 border-t border-[var(--border-subtle)]"
+            className="relative bg-[#1E2B22] text-[#FBF7EF] border-y border-[rgba(251,247,239,0.10)]"
         >
             {/* Desktop Pinned Scrollytelling (lg+) */}
             <div ref={containerRef} className="hidden lg:flex min-h-screen items-center py-16 px-6">
                 <div className="max-w-7xl mx-auto w-full grid grid-cols-12 gap-12 items-center">
-                    {/* Left Column: Chapter Rail & Editorial Narrative */}
                     <div className="col-span-6 space-y-8">
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] uppercase tracking-[0.24em] text-gold-400 font-semibold">
-                                The Savory &amp; Sage Ritual
+                            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#E8C27A] font-semibold">
+                                04 • The Savory &amp; Sage Ritual
                             </span>
                             <a
                                 href="#after-story"
-                                className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-stone hover:text-gold-400 transition-colors"
+                                className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#C5D1C7] hover:text-[#E8C27A] transition-colors"
                             >
                                 <span>Skip story</span>
                                 <ArrowDown size={13} />
                             </a>
                         </div>
 
-                        {/* Chapter Selector Tabs (clickable for quick jump too) */}
+                        {/* Progress Track */}
+                        <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div
+                                className="h-full bg-[#E8C27A] transition-all duration-150"
+                                style={{ width: `${Math.max(8, ((activeIndex + 1) / CHAPTERS.length) * 100)}%` }}
+                            />
+                        </div>
+
                         <div className="grid grid-cols-4 gap-2">
                             {CHAPTERS.map((chap, idx) => {
                                 const isActive = idx === activeIndex;
@@ -125,11 +146,11 @@ export default function ScrollytellingStory() {
                                         onClick={() => setActiveIndex(idx)}
                                         className={`text-left p-3 rounded-xl border transition-all duration-300 cursor-pointer ${
                                             isActive
-                                                ? 'bg-obsidian-900 border-[var(--border-gold)] text-ivory shadow-[var(--shadow-glow)]'
-                                                : 'bg-transparent border-[var(--border-subtle)] text-stone hover:text-ivory'
+                                                ? 'bg-[#28392D] border-[#E8C27A]/60 text-[#FBF7EF] shadow-lg'
+                                                : 'bg-transparent border-white/10 text-[#B4C3B7] hover:text-[#FBF7EF]'
                                         }`}
                                     >
-                                        <span className="font-mono text-[10px] text-gold-400 block mb-0.5">
+                                        <span className="font-mono text-[10px] text-[#E8C27A] block mb-0.5">
                                             {chap.num}
                                         </span>
                                         <span className="text-xs font-semibold tracking-wide block truncate">
@@ -140,30 +161,34 @@ export default function ScrollytellingStory() {
                             })}
                         </div>
 
-                        {/* Active Chapter Content */}
                         <div className="pt-2 space-y-5 min-h-[260px]">
                             <div className="flex items-center gap-4">
                                 <span className="font-mono text-5xl font-bold text-stroke-gold leading-none">
                                     {current.num}
                                 </span>
-                                <div className="h-px flex-1 bg-gradient-to-r from-gold-500/40 to-transparent" />
-                                <current.Icon size={34} />
+                                <div className="h-px flex-1 bg-gradient-to-r from-[#E8C27A]/45 to-transparent" />
+                                <div
+                                    style={{ transform: `rotate(${Math.round(progress * 180)}deg)` }}
+                                    className="transition-transform duration-150"
+                                >
+                                    <current.Icon size={34} />
+                                </div>
                             </div>
 
-                            <h2 className="font-display text-5xl xl:text-6xl font-semibold text-ivory leading-[1.02] tracking-tight">
+                            <h2 className="font-display text-5xl xl:text-6xl font-semibold text-[#FBF7EF] leading-[1.02] tracking-tight">
                                 {current.title}
                             </h2>
-                            <p className="font-display italic text-xl text-gold-300/90">
+                            <p className="font-display italic text-xl text-[#E8C27A]">
                                 {current.subtitle}
                             </p>
-                            <p className="text-stone text-base leading-relaxed max-w-xl">
+                            <p className="text-[#D2DDD4] text-base leading-relaxed max-w-xl">
                                 {current.body}
                             </p>
 
                             <div className="pt-2">
                                 <Link
                                     href="/menu"
-                                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold-400 hover:text-gold-300 transition-colors"
+                                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#E8C27A] hover:text-[#F8E7BF] transition-colors"
                                 >
                                     <span>Experience the Menu</span>
                                     <ArrowUpRight size={15} />
@@ -172,9 +197,8 @@ export default function ScrollytellingStory() {
                         </div>
                     </div>
 
-                    {/* Right Column: Synchronized Visual Stage */}
                     <div className="col-span-6 relative">
-                        <div className="relative h-[520px] rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border-gold)] shadow-[var(--shadow-card)] editorial-photo">
+                        <div className="relative h-[520px] rounded-[var(--radius-lg)] overflow-hidden border border-[#E8C27A]/30 shadow-2xl">
                             {CHAPTERS.map((chap, idx) => (
                                 <div
                                     key={chap.num}
@@ -191,16 +215,16 @@ export default function ScrollytellingStory() {
                                         sizes="50vw"
                                         className="object-cover"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/30 to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#1E2B22] via-[#1E2B22]/25 to-transparent" />
                                 </div>
                             ))}
 
                             <div className="absolute bottom-6 left-6 right-6 z-10 flex items-end justify-between">
                                 <div>
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold-400 block mb-1">
+                                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E8C27A] block mb-1">
                                         Chapter {current.num} / 04
                                     </span>
-                                    <p className="font-display text-2xl text-ivory font-semibold">
+                                    <p className="font-display text-2xl text-[#FBF7EF] font-semibold">
                                         {current.accent}
                                     </p>
                                 </div>
@@ -209,7 +233,7 @@ export default function ScrollytellingStory() {
                                         <span
                                             key={c.num}
                                             className={`h-1.5 rounded-full transition-all duration-300 ${
-                                                idx === activeIndex ? 'w-8 bg-gold-400' : 'w-2 bg-stone/40'
+                                                idx === activeIndex ? 'w-8 bg-[#E8C27A]' : 'w-2 bg-white/30'
                                             }`}
                                         />
                                     ))}
@@ -220,14 +244,14 @@ export default function ScrollytellingStory() {
                 </div>
             </div>
 
-            {/* Mobile & Tablet Clean Editorial Stack (< lg) */}
+            {/* Mobile & Tablet Stack (< lg) */}
             <div className="lg:hidden py-16 px-4 sm:px-6 max-w-4xl mx-auto">
                 <div className="mb-10">
-                    <span className="text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold block mb-2">
-                        The Savory &amp; Sage Ritual
+                    <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E8C27A] font-semibold block mb-2">
+                        04 • The Savory &amp; Sage Ritual
                     </span>
-                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ivory tracking-tight">
-                        From Dawn Harvest to <span className="italic text-gold-400">Your Table.</span>
+                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#FBF7EF] tracking-tight">
+                        From Dawn Harvest to <span className="italic text-[#E8C27A]">Your Table.</span>
                     </h2>
                 </div>
 
@@ -235,9 +259,9 @@ export default function ScrollytellingStory() {
                     {CHAPTERS.map((chap) => (
                         <article
                             key={chap.num}
-                            className="bg-obsidian-900 border border-[var(--border-subtle)] rounded-[var(--radius-md)] overflow-hidden"
+                            className="bg-[#26362B] border border-white/10 rounded-[var(--radius-md)] overflow-hidden"
                         >
-                            <div className="relative h-48 editorial-photo">
+                            <div className="relative h-48">
                                 <Image
                                     src={chap.img}
                                     alt={chap.title}
@@ -245,18 +269,18 @@ export default function ScrollytellingStory() {
                                     sizes="(max-width: 640px) 100vw, 50vw"
                                     className="object-cover"
                                 />
-                                <span className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-obsidian-950/80 border border-[var(--border-gold)] font-mono text-[11px] text-gold-400">
+                                <span className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-[#1E2B22]/90 border border-[#E8C27A]/40 font-mono text-[11px] text-[#E8C27A]">
                                     {chap.num} • {chap.tag}
                                 </span>
                             </div>
                             <div className="p-5 space-y-2">
                                 <div className="flex items-center justify-between">
-                                    <h3 className="font-display text-xl font-semibold text-ivory">
+                                    <h3 className="font-display text-xl font-semibold text-[#FBF7EF]">
                                         {chap.title}
                                     </h3>
                                     <chap.Icon size={24} />
                                 </div>
-                                <p className="text-stone text-sm leading-relaxed">{chap.body}</p>
+                                <p className="text-[#D2DDD4] text-sm leading-relaxed">{chap.body}</p>
                             </div>
                         </article>
                     ))}

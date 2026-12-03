@@ -42,25 +42,24 @@ export default function DashboardPage() {
 
     return (
         <div className="pt-28 sm:pt-36 pb-24 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen">
-            <div className="mb-10 pb-8 border-b border-[var(--border-subtle)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="mb-10 pb-8 border-b border-[rgba(30,26,22,0.10)] flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div>
-                    <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold mb-3">
+                    <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold mb-3">
                         <SculptedClocheIcon size={18} />
                         <span>Kitchen &amp; Floor Control</span>
                     </div>
-                    <h1 className="font-display text-4xl sm:text-5xl font-semibold text-ivory tracking-tight mb-2">
-                        Admin <span className="italic text-gold-400">Dashboard</span>
+                    <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#1E1A16] tracking-tight mb-2">
+                        Admin <span className="italic text-[#B4521F]">Dashboard</span>
                     </h1>
-                    <p className="text-stone text-base">
+                    <p className="text-[#6B6358] text-base">
                         Manage your seasonal menu and live table or delivery orders
                     </p>
                 </div>
 
-                {/* Sliding Tab Switcher */}
                 <div
                     role="tablist"
                     aria-label="Dashboard sections"
-                    className="inline-flex gap-1.5 bg-obsidian-900 border border-[var(--border-subtle)] rounded-2xl p-1.5 self-start md:self-auto"
+                    className="inline-flex gap-1.5 bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] rounded-2xl p-1.5 shadow-sm self-start md:self-auto"
                 >
                     <button
                         type="button"
@@ -68,14 +67,14 @@ export default function DashboardPage() {
                         aria-selected={activeTab === 'menu'}
                         onClick={() => setActiveTab('menu')}
                         className={`relative min-h-[44px] px-5 sm:px-6 py-2.5 rounded-xl text-xs uppercase tracking-[0.15em] font-bold transition-colors flex items-center gap-2.5 cursor-pointer ${
-                            activeTab === 'menu' ? 'text-obsidian-950' : 'text-stone hover:text-ivory'
+                            activeTab === 'menu' ? 'text-white' : 'text-[#6B6358] hover:text-[#1E1A16]'
                         }`}
                     >
                         {activeTab === 'menu' && (
                             <motion.span
                                 layoutId="dashboard-tab-pill"
                                 transition={SPRING_TACTILE}
-                                className="absolute inset-0 rounded-xl bg-gold-400 shadow-[var(--shadow-glow)]"
+                                className="absolute inset-0 rounded-xl bg-[#B4521F] shadow-[var(--shadow-cta)]"
                             />
                         )}
                         <LayoutDashboard size={16} className="relative z-10" />
@@ -87,14 +86,14 @@ export default function DashboardPage() {
                         aria-selected={activeTab === 'orders'}
                         onClick={() => setActiveTab('orders')}
                         className={`relative min-h-[44px] px-5 sm:px-6 py-2.5 rounded-xl text-xs uppercase tracking-[0.15em] font-bold transition-colors flex items-center gap-2.5 cursor-pointer ${
-                            activeTab === 'orders' ? 'text-obsidian-950' : 'text-stone hover:text-ivory'
+                            activeTab === 'orders' ? 'text-white' : 'text-[#6B6358] hover:text-[#1E1A16]'
                         }`}
                     >
                         {activeTab === 'orders' && (
                             <motion.span
                                 layoutId="dashboard-tab-pill"
                                 transition={SPRING_TACTILE}
-                                className="absolute inset-0 rounded-xl bg-gold-400 shadow-[var(--shadow-glow)]"
+                                className="absolute inset-0 rounded-xl bg-[#B4521F] shadow-[var(--shadow-cta)]"
                             />
                         )}
                         <Package size={16} className="relative z-10" />
