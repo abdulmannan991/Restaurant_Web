@@ -2,10 +2,37 @@
 
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useToast } from '@/context/ToastContext';
+import { EditorialInput, EditorialLabel, MagneticButton, EASE_EXPO } from '@/components/ui/MotionPrimitives';
+import { SculptedClocheIcon } from '@/components/ui/SculptedIcons';
+
+const CONTACT_DETAILS = [
+    {
+        Icon: MapPin,
+        label: 'Visit Us',
+        lines: ['123 Gourmet Street', 'Food City, FC 12345'],
+    },
+    {
+        Icon: Phone,
+        label: 'Call Us',
+        lines: ['+1 (555) 123-4567', '+1 (555) 987-6543'],
+    },
+    {
+        Icon: Mail,
+        label: 'Email Us',
+        lines: ['info@savoryandsage.com', 'reservations@savoryandsage.com'],
+    },
+    {
+        Icon: Clock,
+        label: 'Opening Hours',
+        lines: ['Mon – Fri: 11:00 AM – 11:00 PM', 'Sat – Sun: 10:00 AM – 12:00 AM'],
+    },
+];
 
 export default function ContactPage() {
     const { showToast } = useToast();
+    const shouldReduceMotion = useReducedMotion();
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -15,97 +42,109 @@ export default function ContactPage() {
     };
 
     return (
-        <div className="pt-32 pb-20 px-4 max-w-7xl mx-auto">
-            <div className="text-center mb-16 animate-fade-in">
-                <h1 className="text-5xl md:text-7xl font-black text-white mb-4">Get In Touch</h1>
-                <p className="text-neutral-400 text-lg max-w-2xl mx-auto">
-                    Have questions or want to make a reservation? We'd love to hear from you.
+        <div className="pt-28 sm:pt-36 pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
+            <div className="mb-14 pb-8 border-b border-[var(--border-subtle)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div>
+                    <span className="text-[11px] uppercase tracking-[0.24em] text-gold-400 font-semibold block mb-3">
+                        Concierge Desk
+                    </span>
+                    <h1 className="font-display text-5xl sm:text-7xl font-semibold text-ivory tracking-tight leading-[0.95]">
+                        Get In <span className="italic text-gold-400">Touch</span>
+                    </h1>
+                </div>
+                <p className="text-stone text-base sm:text-lg max-w-md">
+                    Have questions or want to make a reservation? We&apos;d love to hear from you.
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
                 {/* Contact Form */}
-                <div className="bg-neutral-900 border border-neutral-800 rounded-[40px] p-10 animate-scale-in">
-                    <h2 className="text-3xl font-black text-white mb-8">Send us a Message</h2>
+                <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.55, ease: EASE_EXPO }}
+                    className="lg:col-span-7 bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-7 sm:p-10 shadow-[var(--shadow-card)]"
+                >
+                    <div className="flex items-center gap-3 mb-7">
+                        <div className="w-11 h-11 rounded-2xl bg-obsidian-950 border border-[var(--border-gold)] flex items-center justify-center">
+                            <SculptedClocheIcon size={24} />
+                        </div>
+                        <h2 className="font-display text-3xl font-semibold text-ivory">
+                            Send us a Message
+                        </h2>
+                    </div>
+
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div>
-                            <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Your Name</label>
-                            <input
+                            <EditorialLabel>Your Name</EditorialLabel>
+                            <EditorialInput
                                 type="text"
                                 required
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
                                 placeholder="John Doe"
                             />
                         </div>
+
                         <div>
-                            <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Email Address</label>
-                            <input
+                            <EditorialLabel>Email Address</EditorialLabel>
+                            <EditorialInput
                                 type="email"
                                 required
                                 value={formData.email}
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
                                 placeholder="john@example.com"
                             />
                         </div>
+
                         <div>
-                            <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Message</label>
+                            <EditorialLabel>Message</EditorialLabel>
                             <textarea
                                 required
                                 rows={5}
                                 value={formData.message}
                                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition resize-none"
-                                placeholder="Tell us about your inquiry..."
+                                className="w-full bg-obsidian-950/90 border border-[var(--border-subtle)] rounded-[var(--radius-sm)] px-4 py-3 text-ivory placeholder:text-[#665f55] focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400/40 transition resize-none"
+                                placeholder="Tell us about your reservation date, party size, or inquiry..."
                             />
                         </div>
-                        <button
+
+                        <MagneticButton
                             type="submit"
-                            className="w-full py-5 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-2xl transition shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 transform hover:scale-105"
+                            variant="primary"
+                            className="w-full py-4 text-xs uppercase tracking-[0.18em] font-bold"
                         >
-                            <Send size={20} /> SEND MESSAGE
-                        </button>
+                            <Send size={16} />
+                            <span>Send Message</span>
+                        </MagneticButton>
                     </form>
-                </div>
+                </motion.div>
 
-                {/* Contact Info */}
-                <div className="space-y-6">
-                    <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-8 animate-scale-in" style={{ animationDelay: '0.1s' }}>
-                        <div className="w-14 h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-4">
-                            <MapPin className="text-amber-500" size={28} />
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-2">Visit Us</h3>
-                        <p className="text-neutral-400">123 Gourmet Street<br />Food City, FC 12345</p>
-                    </div>
-
-                    <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-8 animate-scale-in" style={{ animationDelay: '0.2s' }}>
-                        <div className="w-14 h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-4">
-                            <Phone className="text-amber-500" size={28} />
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-2">Call Us</h3>
-                        <p className="text-neutral-400">+1 (555) 123-4567<br />+1 (555) 987-6543</p>
-                    </div>
-
-                    <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-8 animate-scale-in" style={{ animationDelay: '0.3s' }}>
-                        <div className="w-14 h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-4">
-                            <Mail className="text-amber-500" size={28} />
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-2">Email Us</h3>
-                        <p className="text-neutral-400">info@savoryandsage.com<br />reservations@savoryandsage.com</p>
-                    </div>
-
-                    <div className="bg-neutral-900 border border-neutral-800 rounded-3xl p-8 animate-scale-in" style={{ animationDelay: '0.4s' }}>
-                        <div className="w-14 h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-4">
-                            <Clock className="text-amber-500" size={28} />
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-2">Opening Hours</h3>
-                        <p className="text-neutral-400">
-                            Monday - Friday: 11:00 AM - 11:00 PM<br />
-                            Saturday - Sunday: 10:00 AM - 12:00 AM
-                        </p>
-                    </div>
+                {/* Info Grid */}
+                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+                    {CONTACT_DETAILS.map(({ Icon, label, lines }, idx) => (
+                        <motion.div
+                            key={label}
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.45, delay: idx * 0.07, ease: EASE_EXPO }}
+                            className="bg-obsidian-900 border border-[var(--border-subtle)] hover:border-[var(--border-gold)] rounded-[var(--radius-md)] p-6 sm:p-7 transition-colors shadow-[var(--shadow-card)] flex items-start gap-4"
+                        >
+                            <div className="w-12 h-12 rounded-2xl bg-obsidian-950 border border-[var(--border-gold)] flex items-center justify-center shrink-0 text-gold-400">
+                                <Icon size={22} />
+                            </div>
+                            <div>
+                                <h3 className="font-display text-xl font-semibold text-ivory mb-1.5">
+                                    {label}
+                                </h3>
+                                {lines.map((line) => (
+                                    <p key={line} className="text-stone text-sm leading-relaxed">
+                                        {line}
+                                    </p>
+                                ))}
+                            </div>
+                        </motion.div>
+                    ))}
                 </div>
             </div>
         </div>
