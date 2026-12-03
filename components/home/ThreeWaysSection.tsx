@@ -71,22 +71,15 @@ export default function ThreeWaysSection() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-40px' }}
                             transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE_EXPO }}
-                            style={shouldReduceMotion ? undefined : { perspective: 900 }}
+                            whileHover={shouldReduceMotion ? undefined : { y: -7 }}
+                            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                         >
                             <Link
                                 href="/menu"
                                 data-cursor="view"
-                                className={`group block h-full rounded-[var(--radius-lg)] ${way.bg} border border-[rgba(30,26,22,0.10)] hover:border-[rgba(180,82,31,0.4)] p-8 shadow-[var(--shadow-card)] transition-all duration-300`}
+                                className={`group relative overflow-hidden block h-full rounded-[var(--radius-lg)] ${way.bg} border border-[rgba(30,26,22,0.10)] hover:border-[rgba(180,82,31,0.4)] p-8 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-warm)] transition-all duration-300`}
                             >
-                                <motion.div
-                                    whileHover={
-                                        shouldReduceMotion
-                                            ? undefined
-                                            : { rotateY: 6, rotateX: -4, y: -4 }
-                                    }
-                                    transition={SPRING_TACTILE}
-                                    className="h-full flex flex-col justify-between"
-                                >
+                                <div className="h-full flex flex-col justify-between">
                                     <div>
                                         <div className="flex items-center justify-between mb-8">
                                             <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.18em] ${way.pill}`}>
@@ -95,9 +88,13 @@ export default function ThreeWaysSection() {
                                             <span className="font-mono text-xs text-[#6B6358]">{way.num}</span>
                                         </div>
 
-                                        <div className="w-16 h-16 rounded-2xl bg-[#FBF7EF] border border-[rgba(30,26,22,0.08)] flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
+                                        <motion.div
+                                            whileHover={shouldReduceMotion ? undefined : { scale: 1.08, rotate: -4 }}
+                                            transition={SPRING_TACTILE}
+                                            className="w-16 h-16 rounded-2xl bg-[#FBF7EF] border border-[rgba(30,26,22,0.08)] flex items-center justify-center mb-6 group-hover:border-[rgba(180,82,31,0.3)] transition-colors"
+                                        >
                                             <way.Icon size={36} />
-                                        </div>
+                                        </motion.div>
 
                                         <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#1E1A16] mb-3 group-hover:text-[#B4521F] transition-colors">
                                             {way.title}
@@ -107,11 +104,15 @@ export default function ThreeWaysSection() {
                                         </p>
                                     </div>
 
-                                    <div className="pt-4 border-t border-[rgba(30,26,22,0.08)] flex items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-[#B4521F]">
+                                    <div className="relative pt-4 border-t border-[rgba(30,26,22,0.08)] flex items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-[#B4521F]">
+                                        <span
+                                            aria-hidden="true"
+                                            className="absolute top-0 left-0 h-[2px] w-0 group-hover:w-full bg-[#B4521F] transition-all duration-500 ease-[var(--ease-out-expo)]"
+                                        />
                                         <span>{way.cta}</span>
-                                        <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                                        <ArrowRight size={15} className="group-hover:translate-x-1.5 transition-transform duration-300" />
                                     </div>
-                                </motion.div>
+                                </div>
                             </Link>
                         </motion.div>
                     ))}

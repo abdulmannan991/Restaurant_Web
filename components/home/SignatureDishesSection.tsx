@@ -4,17 +4,13 @@ import React, { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Star, MoveHorizontal } from 'lucide-react';
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useMenu } from '@/context/MenuContext';
 import type { MenuItem } from '@/lib/types';
 import { EditorialSkeleton, MagneticButton, EASE_EXPO, SPRING_TACTILE } from '@/components/ui/MotionPrimitives';
 
-function TiltDishCard({ item }: { item: MenuItem }) {
+function SignatureDishCard({ item }: { item: MenuItem }) {
     const shouldReduceMotion = useReducedMotion();
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
-    const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), { stiffness: 260, damping: 24 });
-    const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), { stiffness: 260, damping: 24 });
 
     const discountedPrice = item.discount
         ? item.price * (1 - item.discount / 100)
@@ -22,27 +18,23 @@ function TiltDishCard({ item }: { item: MenuItem }) {
 
     return (
         <motion.div
-            style={shouldReduceMotion ? undefined : { perspective: 900, rotateX, rotateY }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
             transition={SPRING_TACTILE}
-            onMouseMove={(e) => {
-                if (shouldReduceMotion) return;
-                const rect = e.currentTarget.getBoundingClientRect();
-                mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-                mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-            }}
-            onMouseLeave={() => {
-                mouseX.set(0);
-                mouseY.set(0);
-            }}
             className="w-[280px] sm:w-[320px] shrink-0"
         >
             <Link
                 href={`/product/${item.id}`}
                 data-cursor="view"
                 draggable={false}
-                className="group block bg-[#FFFFFF] rounded-[var(--radius-lg)] overflow-hidden border border-[rgba(30,26,22,0.10)] hover:border-[rgba(180,82,31,0.35)] shadow-[var(--shadow-card)] transition-colors duration-300 select-none"
+                className="group relative block bg-[#FFFFFF] rounded-[var(--radius-lg)] overflow-hidden border border-[rgba(30,26,22,0.10)] hover:border-[rgba(180,82,31,0.4)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-warm)] transition-all duration-300 select-none"
             >
+                {/* Animated Top Accent Line */}
+                <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#3F5A46] via-[#D9A441] to-[#B4521F] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[var(--ease-out-expo)] z-20"
+                />
+
                 <div className="relative h-56 overflow-hidden editorial-photo">
                     <Image
                         src={item.image}
@@ -51,7 +43,11 @@ function TiltDishCard({ item }: { item: MenuItem }) {
                         unoptimized
                         draggable={false}
                         sizes="320px"
-                        className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-108"
+                        className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-106"
+                    />
+                    <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-[180%] transition-transform duration-1000 ease-[var(--ease-out-expo)] bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg]"
                     />
                     <div className="absolute top-3.5 right-3.5 z-10 bg-[#FFFFFF]/90 backdrop-blur-md px-2.5 py-1 rounded-full flex items-center gap-1 font-mono text-xs font-semibold text-[#1E1A16] border border-[rgba(30,26,22,0.08)]">
                         <Star size={11} fill="#D9A441" className="text-[#D9A441]" />
@@ -78,7 +74,7 @@ function TiltDishCard({ item }: { item: MenuItem }) {
                         <span className="font-mono text-lg font-bold text-[#B4521F] tabular-nums">
                             Rs {discountedPrice.toFixed(2)}
                         </span>
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#6B6358] group-hover:text-[#1E1A16] transition-colors">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#6B6358] group-hover:text-[#1E1A16] group-hover:translate-x-1 transition-all">
                             Order →
                         </span>
                     </div>
@@ -148,7 +144,7 @@ export default function SignatureDishesSection() {
                             className="flex gap-6 w-max cursor-grab active:cursor-grabbing py-2"
                         >
                             {signatureDishes.map((item) => (
-                                <TiltDishCard key={item.id} item={item} />
+                                <SignatureDishCard key={item.id} item={item} />
                             ))}
                         </motion.div>
                     </div>
