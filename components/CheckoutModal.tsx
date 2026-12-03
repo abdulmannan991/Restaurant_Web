@@ -1,7 +1,10 @@
 "use client"
 
 import { useState } from 'react';
-import { X, Package } from 'lucide-react';
+import { X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { EditorialInput, EditorialLabel, MagneticButton, SPRING_TACTILE, EASE_EXPO } from '@/components/ui/MotionPrimitives';
+import { SculptedClocheIcon } from '@/components/ui/SculptedIcons';
 
 interface CheckoutModalProps {
     isOpen: boolean;
@@ -11,9 +14,8 @@ interface CheckoutModalProps {
 }
 
 export default function CheckoutModal({ isOpen, onClose, onSubmit, total }: CheckoutModalProps) {
+    const shouldReduceMotion = useReducedMotion();
     const [formData, setFormData] = useState({ name: '', phone: '', address: '' });
-
-    if (!isOpen) return null;
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -22,76 +24,105 @@ export default function CheckoutModal({ isOpen, onClose, onSubmit, total }: Chec
     };
 
     return (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in">
-            <div className="bg-neutral-900 border border-neutral-800 rounded-[40px] p-10 max-w-md w-full animate-scale-in">
-                <div className="flex items-center justify-between mb-8">
-                    <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-amber-500/10 rounded-2xl flex items-center justify-center">
-                            <Package className="text-amber-500" size={24} />
-                        </div>
-                        <div>
-                            <h2 className="text-2xl font-black text-white">Delivery Details</h2>
-                            <p className="text-neutral-500 text-sm">Complete your order</p>
-                        </div>
-                    </div>
-                    <button
-                        onClick={onClose}
-                        className="text-neutral-400 hover:text-white transition"
+        <AnimatePresence>
+            {isOpen && (
+                <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2, ease: EASE_EXPO }}
+                    data-lenis-prevent
+                    className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+                >
+                    <motion.div
+                        initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.92, y: 16 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.94, y: 10 }}
+                        transition={SPRING_TACTILE}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="checkout-modal-title"
+                        className="bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-6 sm:p-10 max-w-md w-full shadow-[var(--shadow-card)] max-h-[90vh] overflow-y-auto"
                     >
-                        <X size={24} />
-                    </button>
-                </div>
+                        <div className="flex items-center justify-between mb-7">
+                            <div className="flex items-center gap-3.5">
+                                <div className="w-12 h-12 bg-obsidian-950 border border-[var(--border-gold)] rounded-2xl flex items-center justify-center">
+                                    <SculptedClocheIcon size={26} />
+                                </div>
+                                <div>
+                                    <h2 id="checkout-modal-title" className="font-display text-2xl font-semibold text-ivory">
+                                        Delivery Details
+                                    </h2>
+                                    <p className="text-stone text-xs uppercase tracking-[0.16em]">
+                                        Complete your order
+                                    </p>
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={onClose}
+                                aria-label="Close delivery details"
+                                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-stone hover:text-ivory hover:bg-obsidian-800 transition cursor-pointer"
+                            >
+                                <X size={20} />
+                            </button>
+                        </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                        <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Full Name</label>
-                        <input
-                            type="text"
-                            required
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
-                            placeholder="John Doe"
-                        />
-                    </div>
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            <div>
+                                <EditorialLabel>Full Name</EditorialLabel>
+                                <EditorialInput
+                                    type="text"
+                                    required
+                                    value={formData.name}
+                                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                    placeholder="John Doe"
+                                />
+                            </div>
 
-                    <div>
-                        <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Phone Number</label>
-                        <input
-                            type="tel"
-                            required
-                            value={formData.phone}
-                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                            className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition"
-                            placeholder="+1 (555) 123-4567"
-                        />
-                    </div>
+                            <div>
+                                <EditorialLabel>Phone Number</EditorialLabel>
+                                <EditorialInput
+                                    type="tel"
+                                    required
+                                    value={formData.phone}
+                                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                                    placeholder="+1 (555) 123-4567"
+                                />
+                            </div>
 
-                    <div>
-                        <label className="text-xs font-bold text-neutral-500 uppercase ml-1 block mb-2">Delivery Address</label>
-                        <textarea
-                            required
-                            rows={3}
-                            value={formData.address}
-                            onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                            className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-amber-500 transition resize-none"
-                            placeholder="123 Main St, Apt 4B, City, State 12345"
-                        />
-                    </div>
+                            <div>
+                                <EditorialLabel>Delivery Address</EditorialLabel>
+                                <textarea
+                                    required
+                                    rows={3}
+                                    value={formData.address}
+                                    onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                                    className="w-full bg-obsidian-950/90 border border-[var(--border-subtle)] rounded-[var(--radius-sm)] px-4 py-3 text-ivory placeholder:text-[#665f55] focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400/40 transition resize-none"
+                                    placeholder="123 Main St, Apt 4B, City"
+                                />
+                            </div>
 
-                    <div className="bg-neutral-950 border border-neutral-800 rounded-2xl p-4 flex items-center justify-between">
-                        <span className="text-neutral-400 font-bold">Total Amount</span>
-                        <span className="text-2xl font-black text-amber-500">Rs {total.toFixed(2)}</span>
-                    </div>
+                            <div className="bg-obsidian-950 border border-[var(--border-subtle)] rounded-2xl p-4 flex items-center justify-between">
+                                <span className="text-stone text-xs uppercase tracking-[0.16em] font-semibold">
+                                    Total Amount
+                                </span>
+                                <span className="font-mono text-2xl font-bold text-gold-400 tabular-nums">
+                                    Rs {total.toFixed(2)}
+                                </span>
+                            </div>
 
-                    <button
-                        type="submit"
-                        className="w-full py-5 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-2xl transition shadow-xl shadow-amber-500/20 transform hover:scale-105"
-                    >
-                        PLACE ORDER
-                    </button>
-                </form>
-            </div>
-        </div>
+                            <MagneticButton
+                                type="submit"
+                                variant="primary"
+                                className="w-full py-4 text-xs uppercase tracking-[0.18em] font-bold"
+                            >
+                                Place Order
+                            </MagneticButton>
+                        </form>
+                    </motion.div>
+                </motion.div>
+            )}
+        </AnimatePresence>
     );
 }

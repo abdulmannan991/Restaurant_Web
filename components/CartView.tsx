@@ -2,18 +2,36 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ShoppingBag, X, Utensils, Truck, CheckCircle, Package } from 'lucide-react';
+import { ShoppingBag, X, Utensils, Truck, CheckCircle, Package, ChevronDown } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useApp } from '@/context/AppContext';
 import { useToast } from '@/context/ToastContext';
 import CheckoutModal from './CheckoutModal';
+import { MagneticButton, RollingNumber, EASE_EXPO, SPRING_TACTILE } from '@/components/ui/MotionPrimitives';
+import { SculptedSealCheckIcon } from '@/components/ui/SculptedIcons';
+
+const CONFETTI_OFFSETS = [
+    { x: -110, y: -70, color: '#E5B85B' },
+    { x: 115, y: -65, color: '#6F8B74' },
+    { x: -85, y: 65, color: '#F0CF85' },
+    { x: 90, y: 72, color: '#E5B85B' },
+    { x: 0, y: -110, color: '#A4BBA7' },
+    { x: -135, y: 5, color: '#D49B38' },
+    { x: 135, y: 12, color: '#A4BBA7' },
+    { x: 45, y: -95, color: '#F0CF85' },
+];
 
 export default function CartView() {
     const router = useRouter();
     const { cart, removeFromCart, placeOrder, user } = useApp();
     const { showToast } = useToast();
+    const shouldReduceMotion = useReducedMotion();
+
     const [showCheckoutModal, setShowCheckoutModal] = useState(false);
     const [orderPlaced, setOrderPlaced] = useState(false);
+    const [mobileSummaryOpen, setMobileSummaryOpen] = useState(true);
 
     // Calculate subtotal with discounts
     const subtotal = cart.reduce((acc, curr) => {
@@ -34,11 +52,9 @@ export default function CartView() {
             return;
         }
 
-        // If online delivery, show modal for delivery info
         if (serviceType === 'Online Delivery') {
             setShowCheckoutModal(true);
         } else {
-            // For dine-in or takeaway, place order directly
             placeOrder();
             setOrderPlaced(true);
             showToast('Order placed successfully!', 'success');
@@ -54,154 +70,264 @@ export default function CartView() {
 
     if (orderPlaced) {
         return (
-            <div className="pt-32 pb-20 px-4 max-w-3xl mx-auto min-h-screen">
-                <div className="bg-neutral-900 border border-neutral-800 rounded-[40px] p-16 text-center animate-scale-in">
-                    <div className="w-24 h-24 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-8">
-                        <CheckCircle className="text-green-500" size={48} />
+            <div className="pt-32 pb-20 px-4 max-w-3xl mx-auto min-h-screen flex items-center justify-center">
+                <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={SPRING_TACTILE}
+                    className="relative w-full bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-10 sm:p-16 text-center shadow-[var(--shadow-card)] overflow-hidden"
+                >
+                    {/* Celebratory Presentational Burst */}
+                    <div className="relative w-24 h-24 mx-auto mb-8 flex items-center justify-center">
+                        {!shouldReduceMotion && (
+                            <>
+                                <motion.div
+                                    aria-hidden="true"
+                                    initial={{ scale: 0.7, opacity: 0.8 }}
+                                    animate={{ scale: 1.9, opacity: 0 }}
+                                    transition={{ duration: 1.1, ease: EASE_EXPO }}
+                                    className="absolute inset-0 rounded-full border-2 border-gold-400"
+                                />
+                                {CONFETTI_OFFSETS.map((dot, idx) => (
+                                    <motion.span
+                                        key={idx}
+                                        aria-hidden="true"
+                                        initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+                                        animate={{ x: dot.x, y: dot.y, scale: 0.2, opacity: 0 }}
+                                        transition={{ duration: 0.9, delay: 0.06, ease: EASE_EXPO }}
+                                        style={{ backgroundColor: dot.color }}
+                                        className="absolute w-2.5 h-2.5 rounded-full"
+                                    />
+                                ))}
+                            </>
+                        )}
+                        <motion.div
+                            initial={shouldReduceMotion ? false : { scale: 0.4, rotate: -20 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            transition={SPRING_TACTILE}
+                        >
+                            <SculptedSealCheckIcon size={76} />
+                        </motion.div>
                     </div>
-                    <h1 className="text-4xl font-black text-white mb-4">Order Confirmed!</h1>
+
+                    <span className="text-[11px] uppercase tracking-[0.24em] text-gold-400 font-semibold block mb-2">
+                        Kitchen Notified
+                    </span>
+                    <h1 className="font-display text-4xl sm:text-5xl font-semibold text-ivory mb-4">
+                        Order Confirmed
+                    </h1>
 
                     {serviceType === 'Dine-in' && tableNumber && (
-                        <p className="text-neutral-400 text-lg mb-8">
-                            Your order will be served at <span className="text-amber-500 font-bold">Table #{tableNumber}</span> soon.
+                        <p className="text-stone text-lg mb-8">
+                            Your order will be served at <span className="text-gold-400 font-mono font-bold">Table #{tableNumber}</span> soon.
                         </p>
                     )}
 
                     {serviceType === 'Online Delivery' && (
-                        <p className="text-neutral-400 text-lg mb-8">
-                            You will receive your order soon! We'll notify you when it's on the way.
+                        <p className="text-stone text-lg mb-8">
+                            You will receive your order soon! We&apos;ll notify you when it&apos;s on the way.
                         </p>
                     )}
 
                     {serviceType === 'Takeaway' && (
-                        <p className="text-neutral-400 text-lg mb-8">
+                        <p className="text-stone text-lg mb-8">
                             Your order is being prepared. Please collect it from the counter soon.
                         </p>
                     )}
 
-                    <div className="flex gap-4 justify-center mt-8">
-                        <Link
-                            href="/menu"
-                            className="px-8 py-4 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl transition"
-                        >
-                            ORDER MORE
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+                        <Link href="/menu">
+                            <MagneticButton variant="primary" className="w-full sm:w-auto px-8 py-4 text-xs uppercase tracking-[0.18em] font-bold">
+                                Order More
+                            </MagneticButton>
                         </Link>
-                        <Link
-                            href="/"
-                            className="px-8 py-4 bg-neutral-800 hover:bg-neutral-700 text-white font-black rounded-xl transition"
-                        >
-                            GO HOME
+                        <Link href="/">
+                            <MagneticButton variant="ghost" className="w-full sm:w-auto px-8 py-4 text-xs uppercase tracking-[0.18em] font-semibold">
+                                Go Home
+                            </MagneticButton>
                         </Link>
                     </div>
-                </div>
+                </motion.div>
             </div>
         );
     }
 
     return (
         <>
-            <div className="pt-32 pb-20 px-4 max-w-7xl mx-auto min-h-screen">
-                <h1 className="text-4xl font-black text-white mb-10">Your Selection</h1>
+            <div className="pt-28 sm:pt-36 pb-24 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen">
+                <div className="mb-10 pb-6 border-b border-[var(--border-subtle)] flex items-end justify-between gap-4">
+                    <div>
+                        <span className="text-[11px] uppercase tracking-[0.22em] text-gold-400 font-semibold block mb-2">
+                            Table Selection
+                        </span>
+                        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-ivory tracking-tight">
+                            Your <span className="italic text-gold-400">Selection</span>
+                        </h1>
+                    </div>
+                    {cart.length > 0 && (
+                        <span className="font-mono text-xs uppercase tracking-[0.16em] text-stone">
+                            {cart.length} {cart.length === 1 ? 'Course' : 'Courses'}
+                        </span>
+                    )}
+                </div>
 
                 {cart.length === 0 ? (
-                    <div className="bg-neutral-900 border border-neutral-800 rounded-[40px] p-20 text-center">
-                        <div className="w-20 h-20 bg-neutral-800 rounded-full flex items-center justify-center mx-auto mb-6 text-neutral-500">
-                            <ShoppingBag size={32} />
+                    <div className="bg-obsidian-900 border border-[var(--border-subtle)] rounded-[var(--radius-lg)] p-12 sm:p-20 text-center shadow-[var(--shadow-card)]">
+                        <div className="w-20 h-20 bg-obsidian-800 border border-[var(--border-gold)] rounded-full flex items-center justify-center mx-auto mb-6 text-gold-400">
+                            <ShoppingBag size={30} />
                         </div>
-                        <h2 className="text-2xl font-bold text-white mb-4">Your cart is empty</h2>
-                        <p className="text-neutral-500 mb-8">Looks like you haven't made your choice yet.</p>
-                        <Link
-                            href="/menu"
-                            className="inline-block px-8 py-4 bg-amber-500 text-white font-bold rounded-xl transition hover:bg-amber-600"
-                        >
-                            BROWSE MENU
+                        <h2 className="font-display text-3xl font-semibold text-ivory mb-3">Your bag is empty</h2>
+                        <p className="text-stone mb-8 max-w-md mx-auto">
+                            Looks like you haven&apos;t made your choice yet. Explore our seasonal tasting menu.
+                        </p>
+                        <Link href="/menu">
+                            <MagneticButton variant="primary" className="px-8 py-4 text-xs uppercase tracking-[0.18em] font-bold">
+                                Browse Menu
+                            </MagneticButton>
                         </Link>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                        <div className="lg:col-span-2 space-y-6">
-                            {cart.map((item, i) => {
-                                const finalPrice = item.discount
-                                    ? item.price * (1 - item.discount / 100)
-                                    : item.price;
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                        <div className="lg:col-span-7 xl:col-span-8 space-y-5">
+                            <AnimatePresence mode="popLayout">
+                                {cart.map((item, i) => {
+                                    const finalPrice = item.discount
+                                        ? item.price * (1 - item.discount / 100)
+                                        : item.price;
 
-                                return (
-                                    <div key={i} className="bg-neutral-900 border border-neutral-800 rounded-3xl p-6 flex gap-6">
-                                        <div className="w-24 h-24 rounded-2xl overflow-hidden shrink-0 relative">
-                                            <img src={item.image} className="w-full h-full object-cover" alt={item.name} />
-                                            {item.discount && (
-                                                <div className="absolute top-1 right-1 bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-bold">
-                                                    -{item.discount}%
+                                    return (
+                                        <motion.div
+                                            key={`${item.id}-${item.serviceType}-${i}`}
+                                            layout={!shouldReduceMotion}
+                                            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={shouldReduceMotion ? undefined : { opacity: 0, x: -30, scale: 0.96 }}
+                                            transition={{ duration: 0.3, ease: EASE_EXPO }}
+                                            className="bg-obsidian-900 border border-[var(--border-subtle)] hover:border-[var(--border-gold)] rounded-[var(--radius-md)] p-5 sm:p-6 flex gap-5 transition-colors"
+                                        >
+                                            <div className="w-24 h-24 rounded-2xl overflow-hidden shrink-0 relative editorial-photo">
+                                                <Image
+                                                    src={item.image}
+                                                    alt={item.name}
+                                                    fill
+                                                    unoptimized
+                                                    sizes="96px"
+                                                    className="object-cover"
+                                                />
+                                                {item.discount ? (
+                                                    <div className="absolute top-1.5 right-1.5 z-10 bg-[#b83b35] text-ivory px-2 py-0.5 rounded-full font-mono text-[10px] font-bold">
+                                                        -{item.discount}%
+                                                    </div>
+                                                ) : null}
+                                            </div>
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex justify-between items-start gap-3 mb-1.5">
+                                                    <h3 className="font-display text-xl font-semibold text-ivory truncate">
+                                                        {item.name}
+                                                    </h3>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => removeFromCart(i)}
+                                                        aria-label={`Remove ${item.name} from bag`}
+                                                        className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-stone hover:text-[#e87972] hover:bg-obsidian-800 transition cursor-pointer"
+                                                    >
+                                                        <X size={18} />
+                                                    </button>
                                                 </div>
-                                            )}
-                                        </div>
-                                        <div className="flex-1">
-                                            <div className="flex justify-between items-start mb-1">
-                                                <h3 className="text-xl font-bold text-white">{item.name}</h3>
-                                                <button
-                                                    onClick={() => removeFromCart(i)}
-                                                    className="text-neutral-500 hover:text-red-500 transition"
-                                                >
-                                                    <X size={20} />
-                                                </button>
-                                            </div>
-                                            <div className="text-sm font-bold text-amber-500 mb-2 flex items-center gap-2">
-                                                {item.serviceType === 'Dine-in' ? <Utensils size={14} /> : item.serviceType === 'Online Delivery' ? <Truck size={14} /> : <Package size={14} />}
-                                                {item.serviceType}
-                                                {item.tableNumber && <span className="text-neutral-500">• Table #{item.tableNumber}</span>}
-                                            </div>
-                                            <div className="flex justify-between items-center">
-                                                <div className="text-neutral-400 font-medium">Qty: {item.quantity}</div>
-                                                <div className="flex items-center gap-2">
-                                                    {item.discount && (
-                                                        <span className="text-sm text-neutral-500 line-through">
-                                                            Rs {(item.price * item.quantity).toFixed(2)}
-                                                        </span>
+                                                <div className="text-xs font-semibold text-gold-400 mb-3 flex flex-wrap items-center gap-2 uppercase tracking-wider">
+                                                    {item.serviceType === 'Dine-in' ? (
+                                                        <Utensils size={13} />
+                                                    ) : item.serviceType === 'Online Delivery' ? (
+                                                        <Truck size={13} />
+                                                    ) : (
+                                                        <Package size={13} />
                                                     )}
-                                                    <div className="text-xl font-black text-white">
-                                                        Rs {(finalPrice * item.quantity).toFixed(2)}
+                                                    <span>{item.serviceType}</span>
+                                                    {item.tableNumber && (
+                                                        <span className="text-stone font-mono">• Table #{item.tableNumber}</span>
+                                                    )}
+                                                </div>
+                                                <div className="flex justify-between items-center pt-2 border-t border-[var(--border-subtle)]">
+                                                    <div className="font-mono text-xs text-stone">
+                                                        QTY: <span className="text-ivory font-bold">{item.quantity}</span>
+                                                    </div>
+                                                    <div className="flex items-baseline gap-2.5">
+                                                        {item.discount ? (
+                                                            <span className="font-mono text-xs text-stone line-through tabular-nums">
+                                                                Rs {(item.price * item.quantity).toFixed(2)}
+                                                            </span>
+                                                        ) : null}
+                                                        <div className="font-mono text-lg sm:text-xl font-bold text-ivory tabular-nums">
+                                                            Rs {(finalPrice * item.quantity).toFixed(2)}
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                );
-                            })}
+                                        </motion.div>
+                                    );
+                                })}
+                            </AnimatePresence>
                         </div>
 
-                        <div className="lg:col-span-1">
-                            <div className="bg-neutral-900 border border-neutral-800 rounded-[32px] p-8 sticky top-28">
-                                <h3 className="text-xl font-bold text-white mb-8 border-b border-neutral-800 pb-4">Order Summary</h3>
-                                <div className="space-y-4 mb-8">
-                                    <div className="flex justify-between text-neutral-400">
+                        {/* Order Summary (Collapsible on mobile, sticky on desktop) */}
+                        <div className="lg:col-span-5 xl:col-span-4">
+                            <div className="bg-obsidian-900 border border-[var(--border-gold)] rounded-[var(--radius-lg)] p-6 sm:p-8 lg:sticky lg:top-28 shadow-[var(--shadow-card)]">
+                                <button
+                                    type="button"
+                                    onClick={() => setMobileSummaryOpen((o) => !o)}
+                                    className="w-full lg:pointer-events-none flex items-center justify-between text-left pb-4 border-b border-[var(--border-subtle)] mb-6 cursor-pointer lg:cursor-default"
+                                >
+                                    <h2 className="font-display text-2xl font-semibold text-ivory">
+                                        Order Summary
+                                    </h2>
+                                    <ChevronDown
+                                        size={18}
+                                        className={`lg:hidden text-gold-400 transition-transform ${
+                                            mobileSummaryOpen ? 'rotate-180' : ''
+                                        }`}
+                                    />
+                                </button>
+
+                                <div className={`${mobileSummaryOpen ? 'block' : 'hidden'} lg:block space-y-4 mb-6`}>
+                                    <div className="flex justify-between text-stone text-sm">
                                         <span>Subtotal</span>
-                                        <span className="text-white font-medium">Rs {subtotal.toFixed(2)}</span>
+                                        <span className="text-ivory font-mono font-medium tabular-nums">
+                                            Rs {subtotal.toFixed(2)}
+                                        </span>
                                     </div>
-                                    <div className="flex justify-between text-neutral-400">
+                                    <div className="flex justify-between text-stone text-sm">
                                         <span>Service Tax (10%)</span>
-                                        <span className="text-white font-medium">Rs {tax.toFixed(2)}</span>
+                                        <span className="text-ivory font-mono font-medium tabular-nums">
+                                            Rs {tax.toFixed(2)}
+                                        </span>
                                     </div>
-                                    <div className="flex justify-between text-neutral-400 pt-4 border-t border-neutral-800">
-                                        <span className="text-lg font-bold">Total</span>
-                                        <span className="text-2xl font-black text-amber-500">Rs {total.toFixed(2)}</span>
+                                    <div className="flex justify-between items-baseline text-ivory pt-4 border-t border-[var(--border-subtle)]">
+                                        <span className="text-base font-semibold">Total</span>
+                                        <RollingNumber value={total} className="text-2xl font-bold text-gold-400" />
                                     </div>
                                 </div>
 
                                 {!user && (
-                                    <p className="text-sm text-neutral-500 mb-4 text-center">
-                                        Please <Link href="/auth/login" className="text-amber-500 font-bold underline">Login</Link> to complete your order.
+                                    <p className="text-xs text-stone mb-4 text-center">
+                                        Please{' '}
+                                        <Link href="/auth/login" className="text-gold-400 font-bold underline">
+                                            Login
+                                        </Link>{' '}
+                                        to complete your order.
                                     </p>
                                 )}
 
                                 <button
+                                    type="button"
                                     onClick={handlePlaceOrder}
                                     disabled={!user}
-                                    className={`w-full py-5 rounded-2xl font-black transition flex items-center justify-center gap-3 Rs {user
-                                        ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-xl shadow-amber-500/20 transform hover:scale-105'
-                                        : 'bg-neutral-800 text-neutral-600 cursor-not-allowed'
+                                    className={`w-full min-h-[52px] py-4 rounded-full font-bold text-xs uppercase tracking-[0.18em] transition flex items-center justify-center gap-2.5 ${user
+                                        ? 'bg-gold-500 hover:bg-gold-400 text-obsidian-950 shadow-[var(--shadow-glow)] cursor-pointer'
+                                        : 'bg-obsidian-800 text-stone cursor-not-allowed opacity-60'
                                         }`}
                                 >
-                                    <CheckCircle size={20} /> COMPLETE ORDER
+                                    <CheckCircle size={18} />
+                                    <span>Complete Order</span>
                                 </button>
                             </div>
                         </div>
