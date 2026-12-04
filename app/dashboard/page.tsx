@@ -3,18 +3,19 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
-import { LayoutDashboard, Package, Mail } from 'lucide-react';
+import { LayoutDashboard, Package, Mail, QrCode } from 'lucide-react';
 import { motion } from 'motion/react';
 import MenuManagement from '@/components/admin/MenuManagement';
 import OrderManagement from '@/components/admin/OrderManagement';
 import InquiriesManagement from '@/components/admin/InquiriesManagement';
+import QrGenerator from '@/components/admin/QrGenerator';
 import { EditorialSkeleton, SPRING_TACTILE, EASE_EXPO } from '@/components/ui/MotionPrimitives';
 import { SculptedClocheIcon } from '@/components/ui/SculptedIcons';
 
 export default function DashboardPage() {
     const router = useRouter();
     const { profile, isLoading } = useApp();
-    const [activeTab, setActiveTab] = useState<'menu' | 'orders' | 'inquiries'>('orders');
+    const [activeTab, setActiveTab] = useState<'menu' | 'orders' | 'inquiries' | 'qr'>('orders');
 
     useEffect(() => {
         if (!isLoading && (!profile || profile.role !== 'admin')) {
@@ -45,6 +46,7 @@ export default function DashboardPage() {
     const tabs = [
         { id: 'orders' as const, label: 'Orders', Icon: Package },
         { id: 'menu' as const, label: 'Menu', Icon: LayoutDashboard },
+        { id: 'qr' as const, label: 'Table QR', Icon: QrCode },
         { id: 'inquiries' as const, label: 'Inquiries', Icon: Mail },
     ];
 
@@ -68,7 +70,7 @@ export default function DashboardPage() {
                     <div
                         role="tablist"
                         aria-label="Dashboard sections"
-                        className="inline-flex gap-1.5 bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] rounded-2xl p-1.5 shadow-sm self-start md:self-auto"
+                        className="inline-flex flex-wrap gap-1.5 max-w-full bg-[#FFFFFF] border border-[rgba(30,26,22,0.10)] rounded-2xl p-1.5 shadow-sm self-start md:self-auto"
                     >
                         {tabs.map(({ id, label, Icon }) => {
                             const isActive = activeTab === id;
@@ -108,6 +110,8 @@ export default function DashboardPage() {
                         <OrderManagement />
                     ) : activeTab === 'menu' ? (
                         <MenuManagement />
+                    ) : activeTab === 'qr' ? (
+                        <QrGenerator />
                     ) : (
                         <InquiriesManagement />
                     )}

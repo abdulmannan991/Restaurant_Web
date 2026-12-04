@@ -121,18 +121,18 @@ export default function Footer() {
 
                     <div>
                         <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B4521F] mb-5">
-                            Guest Access
+                            Staff Portal
                         </h3>
                         <p className="text-xs text-[#6B6358] leading-relaxed mb-4">
-                            Sign up to place dine-in, takeaway, or delivery orders, or contact admin for kitchen dashboard access.
+                            Guests can order directly without an account. Restaurant staff can sign in to manage orders, menu, and QR codes.
                         </p>
                         <Link
                             href="/auth/login"
-                            aria-label="Sign in to account"
+                            aria-label="Staff sign in"
                             className="inline-flex items-center gap-2.5 px-4 min-h-[44px] rounded-full bg-[#FFFFFF] border border-[rgba(30,26,22,0.14)] hover:border-[#B4521F] text-xs font-semibold text-[#1E1A16] shadow-sm transition-colors"
                         >
                             <User size={14} className="text-[#B4521F]" />
-                            <span>Member Sign In</span>
+                            <span>Staff Sign In</span>
                         </Link>
                     </div>
                 </div>

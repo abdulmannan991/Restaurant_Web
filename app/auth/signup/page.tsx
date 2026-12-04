@@ -1,5 +1,5 @@
-import AuthView from '@/components/AuthView';
+import { redirect } from 'next/navigation';
 
 export default function SignupPage() {
-    return <AuthView type="signup" />;
+    redirect('/auth/login');
 }

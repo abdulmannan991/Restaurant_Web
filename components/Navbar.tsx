@@ -377,7 +377,7 @@ export default function Navbar() {
                                     onClick={handleLoginTransition}
                                     className="w-full min-h-[52px] rounded-full bg-[#B4521F] hover:bg-[#964116] text-white font-bold text-sm uppercase tracking-[0.16em] flex items-center justify-center shadow-[var(--shadow-cta)] cursor-pointer"
                                 >
-                                    Sign In / Join Table
+                                    Staff Login
                                 </button>
                             )}
                             <p className="text-center text-xs text-[#6B6358] tracking-wide">

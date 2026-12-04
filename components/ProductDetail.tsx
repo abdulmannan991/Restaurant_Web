@@ -197,17 +197,26 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                                 >
                                     <div className="flex items-center justify-between mb-2">
                                         <EditorialLabel className="mb-0">Table Number</EditorialLabel>
-                                        {qrTableNumber && tableNumber === qrTableNumber && (
+                                        {Boolean(qrTableNumber) && (
                                             <span className="px-2.5 py-0.5 rounded-full bg-[#E4ECE3] text-[#3F5A46] font-mono text-[10px] font-bold uppercase tracking-wider">
-                                                Auto-filled via QR
+                                                Locked via Table QR
                                             </span>
                                         )}
                                     </div>
                                     <EditorialInput
                                         type="text"
                                         value={tableNumber}
-                                        onChange={(e) => setTableNumberOverride(e.target.value)}
+                                        readOnly={Boolean(qrTableNumber)}
+                                        aria-readonly={Boolean(qrTableNumber)}
+                                        onChange={(e) => {
+                                            if (!qrTableNumber) setTableNumberOverride(e.target.value);
+                                        }}
                                         placeholder="Enter your table number (e.g. 12)"
+                                        className={
+                                            qrTableNumber
+                                                ? 'bg-[#F4EEDF] text-[#1E1A16] font-mono font-bold cursor-not-allowed opacity-90'
+                                                : ''
+                                        }
                                         required
                                     />
                                 </motion.div>

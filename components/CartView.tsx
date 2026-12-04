@@ -348,16 +348,6 @@ export default function CartView() {
                                     </div>
                                 )}
 
-                                {!user && (
-                                    <p className="text-xs text-[#6B6358] mb-4 text-center">
-                                        Ordering as a guest •{' '}
-                                        <Link href="/auth/login" className="text-[#B4521F] font-bold underline">
-                                            Sign in
-                                        </Link>{' '}
-                                        (optional)
-                                    </p>
-                                )}
-
                                 <button
                                     type="button"
                                     onClick={handlePlaceOrder}

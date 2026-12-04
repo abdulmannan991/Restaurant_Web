@@ -2,7 +2,6 @@
 
 import { useState, useId } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import Image from 'next/image';
 import { Eye, EyeOff } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -215,14 +214,16 @@ export default function AuthView({ type }: AuthViewProps) {
                 <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 relative">
                     <div className="lg:hidden flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold mb-3">
                         <SculptedSparkleIcon size={14} />
-                        <span>Guest Access</span>
+                        <span>Staff &amp; Admin Portal</span>
                     </div>
 
                     <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#1E1A16] mb-2 tracking-tight">
-                        {type === 'login' ? 'Sign In' : 'Create Account'}
+                        {type === 'login' ? 'Staff & Admin Sign In' : 'Create Account'}
                     </h1>
                     <p className="text-[#6B6358] text-sm mb-8">
-                        {type === 'login' ? 'Sign in to access your profile and orders' : 'Join our gourmet community'}
+                        {type === 'login'
+                            ? 'Authorized staff login to manage orders, menu, and table QR codes'
+                            : 'Join our gourmet community'}
                     </p>
 
                     <AnimatePresence>
@@ -365,14 +366,8 @@ export default function AuthView({ type }: AuthViewProps) {
                     </form>
 
                     <div className="mt-8 pt-6 border-t border-[rgba(30,26,22,0.10)] text-center">
-                        <p className="text-[#6B6358] text-sm">
-                            {type === 'login' ? "Don't have an account?" : "Already have an account?"}
-                            <Link
-                                href={type === 'login' ? '/auth/signup' : '/auth/login'}
-                                className="text-[#B4521F] hover:text-[#964116] font-semibold ml-2 underline underline-offset-4"
-                            >
-                                {type === 'login' ? 'Create One' : 'Sign In'}
-                            </Link>
+                        <p className="text-[#6B6358] text-xs uppercase tracking-[0.16em] font-semibold">
+                            Authorized Restaurant Staff Only • Guests Order Directly Without Login
                         </p>
                     </div>
                 </div>
