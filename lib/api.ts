@@ -183,6 +183,7 @@ export interface OrderCreate {
   delivery_name?: string;
   delivery_phone?: string;
   delivery_address?: string;
+  guest_name?: string;
 }
 
 export interface OrderItem {
@@ -238,11 +239,29 @@ export interface ContactMessageCreate {
   message: string;
 }
 
+export interface ContactMessage {
+  id: number;
+  name: string;
+  email: string;
+  message: string;
+  created_at: string;
+}
+
 export const contactApi = {
-  sendMessage: async (data: ContactMessageCreate): Promise<void> => {
-    return fetchApi<void>('/api/contact', {
+  sendMessage: async (data: ContactMessageCreate): Promise<ContactMessage> => {
+    return fetchApi<ContactMessage>('/api/contact', {
       method: 'POST',
       body: JSON.stringify(data),
+    });
+  },
+
+  getMessages: async (): Promise<ContactMessage[]> => {
+    return fetchApi<ContactMessage[]>('/api/contact');
+  },
+
+  deleteMessage: async (id: number): Promise<void> => {
+    return fetchApi<void>(`/api/contact/${id}`, {
+      method: 'DELETE',
     });
   },
 };

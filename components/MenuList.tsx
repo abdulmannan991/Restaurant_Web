@@ -12,7 +12,7 @@ import { SculptedClocheIcon } from '@/components/ui/SculptedIcons';
 
 export default function MenuList() {
     const { menuItems, loading } = useMenu();
-    const { cart } = useApp();
+    const { cart, qrTableNumber } = useApp();
     const shouldReduceMotion = useReducedMotion();
     const [activeCategory, setActiveCategory] = useState("All");
 
@@ -25,9 +25,16 @@ export default function MenuList() {
             <div className="max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8 pb-8 border-b border-[rgba(30,26,22,0.10)]">
                 <div>
-                    <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold mb-3">
-                        <SculptedClocheIcon size={18} />
-                        <span>Seasonal Carte</span>
+                    <div className="flex flex-wrap items-center gap-3 mb-3">
+                        <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#B4521F] font-semibold">
+                            <SculptedClocheIcon size={18} />
+                            <span>Seasonal Carte</span>
+                        </div>
+                        {qrTableNumber && (
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E4ECE3] text-[#3F5A46] font-mono text-[11px] font-bold uppercase tracking-wider">
+                                Table #{qrTableNumber} • QR Active
+                            </span>
+                        )}
                     </div>
                     <h1 className="font-display text-4xl sm:text-6xl font-semibold text-[#1E1A16] tracking-tight leading-none mb-3">
                         Our Culinary <span className="italic text-[#B4521F]">Art</span>

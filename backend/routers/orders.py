@@ -5,10 +5,29 @@ from sqlalchemy.orm import selectinload
 
 from database import get_db
 from models import Order, OrderItem, MenuItem, User
-from auth import get_current_user, get_admin_user
+from auth import get_current_user, get_optional_user, get_admin_user, hash_password
 from schemas import OrderCreate, OrderResponse, OrderStatusUpdate
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
+
+GUEST_EMAIL = "guest@savoryandsage.local"
+
+
+async def _get_or_create_guest_user(db: AsyncSession) -> User:
+    result = await db.execute(select(User).where(User.email == GUEST_EMAIL))
+    guest = result.scalar_one_or_none()
+    if guest:
+        return guest
+    guest = User(
+        email=GUEST_EMAIL,
+        password_hash=hash_password("guest-system-account-disabled"),
+        name="Guest",
+        role="user",
+    )
+    db.add(guest)
+    await db.commit()
+    await db.refresh(guest)
+    return guest
 
 
 @router.get("", response_model=list[OrderResponse])
@@ -29,10 +48,33 @@ async def list_orders(
 async def create_order(
     req: OrderCreate,
     db: AsyncSession = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User | None = Depends(get_optional_user),
 ):
     if not req.items:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Order must have at least one item")
+
+    # Validate table number for dine-in orders
+    if req.service_type == "Dine-in" and not (req.table_number and req.table_number.strip()):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Table number is required for dine-in orders")
+
+    # Validate delivery fields for online delivery
+    if req.service_type == "Online Delivery" and (
+        not req.delivery_name or not req.delivery_phone or not req.delivery_address
+    ):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Delivery details are required")
+
+    # Resolve authenticated user or system guest account
+    order_user = current_user if current_user else await _get_or_create_guest_user(db)
+    if current_user:
+        display_name = current_user.name
+    elif req.delivery_name:
+        display_name = req.delivery_name.strip()
+    elif req.guest_name and req.guest_name.strip():
+        display_name = req.guest_name.strip()
+    elif req.table_number and req.table_number.strip():
+        display_name = f"Table #{req.table_number.strip()} Guest"
+    else:
+        display_name = "Walk-in Guest"
 
     # Fetch all referenced menu items
     menu_ids = [i.menu_item_id for i in req.items]
@@ -72,8 +114,8 @@ async def create_order(
     total = subtotal + tax
 
     order = Order(
-        user_id=current_user.id,
-        user_name=current_user.name,
+        user_id=order_user.id,
+        user_name=display_name,
         total=round(total, 2),
         status="pending",
         service_type=req.service_type,

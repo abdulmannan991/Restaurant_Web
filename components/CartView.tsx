@@ -3,13 +3,19 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { ShoppingBag, X, Utensils, Truck, CheckCircle, Package, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useApp } from '@/context/AppContext';
 import { useToast } from '@/context/ToastContext';
 import CheckoutModal from './CheckoutModal';
-import { MagneticButton, RollingNumber, EASE_EXPO, SPRING_TACTILE } from '@/components/ui/MotionPrimitives';
+import {
+    EditorialInput,
+    EditorialLabel,
+    MagneticButton,
+    RollingNumber,
+    EASE_EXPO,
+    SPRING_TACTILE,
+} from '@/components/ui/MotionPrimitives';
 import { SculptedSealCheckIcon } from '@/components/ui/SculptedIcons';
 
 const CONFETTI_OFFSETS = [
@@ -24,13 +30,15 @@ const CONFETTI_OFFSETS = [
 ];
 
 export default function CartView() {
-    const router = useRouter();
     const { cart, removeFromCart, placeOrder, user } = useApp();
     const { showToast } = useToast();
     const shouldReduceMotion = useReducedMotion();
 
     const [showCheckoutModal, setShowCheckoutModal] = useState(false);
     const [orderPlaced, setOrderPlaced] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [guestName, setGuestName] = useState('');
+    const [confirmedMeta, setConfirmedMeta] = useState<{ serviceType?: string; tableNumber?: string }>({});
     const [mobileSummaryOpen, setMobileSummaryOpen] = useState(true);
 
     // Calculate subtotal with discounts
@@ -46,29 +54,45 @@ export default function CartView() {
     const serviceType = cart[0]?.serviceType;
     const tableNumber = cart[0]?.tableNumber;
 
-    const handlePlaceOrder = () => {
-        if (!user) {
-            router.push('/auth/login');
+    const handlePlaceOrder = async () => {
+        if (serviceType === 'Online Delivery') {
+            setShowCheckoutModal(true);
             return;
         }
 
-        if (serviceType === 'Online Delivery') {
-            setShowCheckoutModal(true);
-        } else {
-            placeOrder();
+        setIsSubmitting(true);
+        try {
+            const snapshot = { serviceType, tableNumber };
+            await placeOrder(undefined, guestName);
+            setConfirmedMeta(snapshot);
             setOrderPlaced(true);
             showToast('Order placed successfully!', 'success');
+        } catch (err: unknown) {
+            showToast(err instanceof Error ? err.message : 'Failed to place order', 'error');
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
-    const handleCheckoutSubmit = (deliveryInfo: { name: string; phone: string; address: string }) => {
-        placeOrder(deliveryInfo);
-        setShowCheckoutModal(false);
-        setOrderPlaced(true);
-        showToast('Order placed successfully!', 'success');
+    const handleCheckoutSubmit = async (deliveryInfo: { name: string; phone: string; address: string }) => {
+        setIsSubmitting(true);
+        try {
+            const snapshot = { serviceType, tableNumber };
+            await placeOrder(deliveryInfo);
+            setShowCheckoutModal(false);
+            setConfirmedMeta(snapshot);
+            setOrderPlaced(true);
+            showToast('Order placed successfully!', 'success');
+        } catch (err: unknown) {
+            showToast(err instanceof Error ? err.message : 'Failed to place order', 'error');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     if (orderPlaced) {
+        const confirmedService = confirmedMeta.serviceType || serviceType;
+        const confirmedTable = confirmedMeta.tableNumber || tableNumber;
         return (
             <div className="bg-[#FBF7EF] text-[#1E1A16] pt-32 pb-20 px-4 min-h-screen flex items-center justify-center">
                 <div className="max-w-3xl mx-auto w-full">
@@ -117,19 +141,19 @@ export default function CartView() {
                         Order Confirmed
                     </h1>
 
-                    {serviceType === 'Dine-in' && tableNumber && (
+                    {confirmedService === 'Dine-in' && confirmedTable && (
                         <p className="text-[#6B6358] text-lg mb-8">
-                            Your order will be served at <span className="text-[#B4521F] font-mono font-bold">Table #{tableNumber}</span> soon.
+                            Your order will be served at <span className="text-[#B4521F] font-mono font-bold">Table #{confirmedTable}</span> soon.
                         </p>
                     )}
 
-                    {serviceType === 'Online Delivery' && (
+                    {confirmedService === 'Online Delivery' && (
                         <p className="text-[#6B6358] text-lg mb-8">
                             You will receive your order soon! We&apos;ll notify you when it&apos;s on the way.
                         </p>
                     )}
 
-                    {serviceType === 'Takeaway' && (
+                    {confirmedService === 'Takeaway' && (
                         <p className="text-[#6B6358] text-lg mb-8">
                             Your order is being prepared. Please collect it from the counter soon.
                         </p>
@@ -308,27 +332,40 @@ export default function CartView() {
                                     </div>
                                 </div>
 
+                                {!user && serviceType !== 'Online Delivery' && (
+                                    <div className="mb-5">
+                                        <EditorialLabel>Your Name (Optional Guest Order)</EditorialLabel>
+                                        <EditorialInput
+                                            type="text"
+                                            value={guestName}
+                                            onChange={(e) => setGuestName(e.target.value)}
+                                            placeholder={
+                                                tableNumber
+                                                    ? `Guest at Table #${tableNumber}`
+                                                    : 'Enter your name for pickup'
+                                            }
+                                        />
+                                    </div>
+                                )}
+
                                 {!user && (
                                     <p className="text-xs text-[#6B6358] mb-4 text-center">
-                                        Please{' '}
+                                        Ordering as a guest •{' '}
                                         <Link href="/auth/login" className="text-[#B4521F] font-bold underline">
-                                            Login
+                                            Sign in
                                         </Link>{' '}
-                                        to complete your order.
+                                        (optional)
                                     </p>
                                 )}
 
                                 <button
                                     type="button"
                                     onClick={handlePlaceOrder}
-                                    disabled={!user}
-                                    className={`w-full min-h-[52px] py-4 rounded-full font-bold text-xs uppercase tracking-[0.18em] transition flex items-center justify-center gap-2.5 ${user
-                                        ? 'bg-[#B4521F] hover:bg-[#964116] text-white shadow-[var(--shadow-cta)] cursor-pointer'
-                                        : 'bg-[#F4EEDF] text-[#6B6358] cursor-not-allowed opacity-70'
-                                        }`}
+                                    disabled={isSubmitting}
+                                    className="w-full min-h-[52px] py-4 rounded-full font-bold text-xs uppercase tracking-[0.18em] transition flex items-center justify-center gap-2.5 bg-[#B4521F] hover:bg-[#964116] text-white shadow-[var(--shadow-cta)] cursor-pointer disabled:opacity-60"
                                 >
                                     <CheckCircle size={18} />
-                                    <span>Complete Order</span>
+                                    <span>{isSubmitting ? 'Placing Order...' : 'Complete Order'}</span>
                                 </button>
                             </div>
                         </div>

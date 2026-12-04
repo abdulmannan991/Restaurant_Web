@@ -29,25 +29,29 @@ const DINING_OPTIONS = [
 ];
 
 export default function ProductDetail({ product }: ProductDetailProps) {
-    const { addToCart, cart } = useApp();
+    const { addToCart, cart, qrTableNumber } = useApp();
     const { showToast } = useToast();
     const shouldReduceMotion = useReducedMotion();
 
     const [qty, setQty] = useState(1);
     const [serviceType, setServiceType] = useState('Dine-in');
-    const [tableNumber, setTableNumber] = useState('');
+    const [tableNumberOverride, setTableNumberOverride] = useState<string | null>(null);
     const [flyBurstKey, setFlyBurstKey] = useState(0);
 
+    const tableNumber = tableNumberOverride !== null ? tableNumberOverride : qrTableNumber;
+
     const handleAddToCart = () => {
-        if (serviceType === 'Dine-in' && !tableNumber) {
+        if (serviceType === 'Dine-in' && !tableNumber.trim()) {
             showToast('Please enter your table number', 'error');
             return;
         }
-        addToCart(product, qty, serviceType, serviceType === 'Dine-in' ? tableNumber : undefined);
+        addToCart(product, qty, serviceType, serviceType === 'Dine-in' ? tableNumber.trim() : undefined);
         setFlyBurstKey((k) => k + 1);
         showToast(`${product.name} added to cart!`, 'success');
         setQty(1);
-        setTableNumber('');
+        if (!qrTableNumber) {
+            setTableNumberOverride('');
+        }
     };
 
     const finalPrice = product.discount
@@ -191,11 +195,18 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                                     transition={{ duration: 0.25, ease: EASE_EXPO }}
                                     className="overflow-hidden"
                                 >
-                                    <EditorialLabel>Table Number</EditorialLabel>
+                                    <div className="flex items-center justify-between mb-2">
+                                        <EditorialLabel className="mb-0">Table Number</EditorialLabel>
+                                        {qrTableNumber && tableNumber === qrTableNumber && (
+                                            <span className="px-2.5 py-0.5 rounded-full bg-[#E4ECE3] text-[#3F5A46] font-mono text-[10px] font-bold uppercase tracking-wider">
+                                                Auto-filled via QR
+                                            </span>
+                                        )}
+                                    </div>
                                     <EditorialInput
                                         type="text"
                                         value={tableNumber}
-                                        onChange={(e) => setTableNumber(e.target.value)}
+                                        onChange={(e) => setTableNumberOverride(e.target.value)}
                                         placeholder="Enter your table number (e.g. 12)"
                                         required
                                     />

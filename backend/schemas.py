@@ -77,6 +77,7 @@ class OrderCreate(BaseModel):
     delivery_name: str | None = None
     delivery_phone: str | None = None
     delivery_address: str | None = None
+    guest_name: str | None = None
 
 
 class OrderItemResponse(BaseModel):

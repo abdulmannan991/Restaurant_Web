@@ -34,9 +34,13 @@ interface AppContextType {
   removeFromCart: (index: number) => void;
   clearCart: () => void;
 
+  // QR Table Number
+  qrTableNumber: string;
+  setQrTableNumber: (table: string) => void;
+
   // Orders
   orders: Order[];
-  placeOrder: (deliveryInfo?: { name: string; phone: string; address: string }) => Promise<void>;
+  placeOrder: (deliveryInfo?: { name: string; phone: string; address: string }, guestName?: string) => Promise<void>;
   refreshOrders: () => Promise<void>;
   updateOrderStatus: (orderId: string, status: string) => Promise<void>;
 }
@@ -67,6 +71,34 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<Order[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [authError, setAuthError] = useState("");
+  const [qrTableNumber, setQrTableNumberState] = useState("");
+
+  // Detect ?table= from QR scan URL or restore from sessionStorage
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const tableParam = params.get('table')?.trim();
+    if (tableParam) {
+      sessionStorage.setItem('qr_table_number', tableParam);
+      setQrTableNumberState(tableParam);
+      return;
+    }
+    const savedTable = sessionStorage.getItem('qr_table_number');
+    if (savedTable) {
+      setQrTableNumberState(savedTable);
+    }
+  }, []);
+
+  const setQrTableNumber = (table: string) => {
+    setQrTableNumberState(table);
+    if (typeof window !== 'undefined') {
+      if (table.trim()) {
+        sessionStorage.setItem('qr_table_number', table.trim());
+      } else {
+        sessionStorage.removeItem('qr_table_number');
+      }
+    }
+  };
 
   // Initialize auth from token on mount
   useEffect(() => {
@@ -224,22 +256,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   // Order functions
-  const placeOrder = async (deliveryInfo?: { name: string; phone: string; address: string }) => {
-    if (!user || cart.length === 0) {
-      throw new Error('No user logged in or cart is empty');
+  const placeOrder = async (
+    deliveryInfo?: { name: string; phone: string; address: string },
+    guestName?: string
+  ) => {
+    if (cart.length === 0) {
+      throw new Error('Cart is empty');
     }
 
     const firstItem = cart[0];
-
-    // Calculate total with discounts AND tax (10%)
-    const subtotal = cart.reduce((acc, curr) => {
-      const finalPrice = curr.discount
-        ? curr.price * (1 - curr.discount / 100)
-        : curr.price;
-      return acc + (finalPrice * curr.quantity);
-    }, 0);
-    const tax = subtotal * 0.1;
-    const total = subtotal + tax;
 
     // Map cart items to API format
     const items = cart.map(item => ({
@@ -254,6 +279,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       delivery_name: firstItem.serviceType === 'Online Delivery' ? deliveryInfo?.name : undefined,
       delivery_phone: firstItem.serviceType === 'Online Delivery' ? deliveryInfo?.phone : undefined,
       delivery_address: firstItem.serviceType === 'Online Delivery' ? deliveryInfo?.address : undefined,
+      guest_name: !user ? guestName?.trim() || undefined : undefined,
     };
 
     const createdOrder = await ordersApi.createOrder(orderData);
@@ -301,6 +327,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     removeFromCart,
     clearCart,
     orders,
+    qrTableNumber,
+    setQrTableNumber,
     placeOrder,
     refreshOrders,
     updateOrderStatus,
